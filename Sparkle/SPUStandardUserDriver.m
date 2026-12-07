@@ -676,7 +676,11 @@
     }
     
     NSAlert *alert = [NSAlert alertWithError:presentationError];
+#ifdef GNUSTEP
+    alert.alertStyle = NSInformationalAlertStyle;
+#else
     alert.alertStyle = NSAlertStyleInformational;
+#endif
     
     // Can we give more information to the user?
     void (^secondaryAction)(void) = nil;

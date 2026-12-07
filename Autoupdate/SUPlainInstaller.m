@@ -56,12 +56,14 @@
         progress(5/11.0);
     }
     
+#ifndef GNUSTEP
     // Try to preserve Finder Tags
     NSArray *resourceTags = nil;
     BOOL retrievedResourceTags = [oldBundleURL getResourceValue:&resourceTags forKey:NSURLTagNamesKey error:NULL];
     if (retrievedResourceTags && resourceTags.count > 0) {
         [newBundleURL setResourceValue:resourceTags forKey:NSURLTagNamesKey error:NULL];
     }
+#endif
     
     if (progress) {
         progress(6/11.0);
@@ -91,6 +93,7 @@
         progress(8/11.0);
     }
     
+#ifndef GNUSTEP
     if (performGatekeeperScan) {
         // Perform a Gatekeeper scan to pre-warm the app launch
         // This avoids users seeing a "Verifying..." dialog when the installed update is launched
@@ -122,6 +125,9 @@
             }
         }
     }
+#else
+    (void)performGatekeeperScan;
+#endif
 }
 
 

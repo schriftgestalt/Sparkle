@@ -54,7 +54,7 @@ NSString *SPUExecutablePathOfProcess(pid_t processIdentifier)
 {
 #ifdef __linux__
     NSString *link = [NSString stringWithFormat:@"/proc/%d/exe", (int)processIdentifier];
-    return [[NSFileManager defaultManager] destinationOfSymbolicLinkAtPath:link error:NULL];
+    return [[NSFileManager defaultManager] pathContentOfSymbolicLinkAtPath:link];
 #else
     (void)processIdentifier;
     return nil;

@@ -58,4 +58,21 @@
 
 @end
 
+@implementation NSFileHandle (SPUGNUstep)
+
+- (BOOL)closeAndReturnError:(NSError * __autoreleasing *)error
+{
+    @try {
+        [self closeFile];
+    } @catch (NSException *exception) {
+        if (error != NULL) {
+            *error = [NSError errorWithDomain:NSCocoaErrorDomain code:NSFileWriteUnknownError userInfo:@{ NSLocalizedDescriptionKey: exception.reason ?: exception.name }];
+        }
+        return NO;
+    }
+    return YES;
+}
+
+@end
+
 #endif

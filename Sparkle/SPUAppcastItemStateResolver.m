@@ -15,9 +15,9 @@
 #import "SUOperatingSystem.h"
 #import "SULog.h"
 
-#import <TargetConditionals.h>
 #import <sys/types.h>
 #ifndef GNUSTEP
+#import <TargetConditionals.h>
 #import <sys/sysctl.h>
 #endif
 

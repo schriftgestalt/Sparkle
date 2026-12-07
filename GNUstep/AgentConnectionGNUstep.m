@@ -25,6 +25,11 @@
 
 #include "AppKitPrevention.h"
 
+// What an application's listener (GSServicesManager) answers on its behalf.
+@protocol SPUGNUstepApplicationListener
+- (void)terminate:(id)sender;
+@end
+
 // How often the application is checked for having quit, and how long a request
 // to quit may take to be answered (it isn't answered while the application asks
 // the user about unsaved documents).
@@ -172,7 +177,7 @@ static void SPUAgentPerform(dispatch_block_t block)
         [connection setRequestTimeout:SPUTerminationRequestTimeout];
         [connection setReplyTimeout:SPUTerminationRequestTimeout];
         @try {
-            [(id)[connection rootProxy] terminate:nil];
+            [(id<SPUGNUstepApplicationListener>)[connection rootProxy] terminate:nil];
         } @catch (NSException *exception) {
             // The application quit before it answered, or is asking the user.
         }

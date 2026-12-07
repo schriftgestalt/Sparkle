@@ -19,6 +19,12 @@
 #include <sys/time.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <dispatch/dispatch.h>
+
+// Apple's <sys/cdefs.h> has this; glibc's doesn't.
+#ifndef __unused
+#define __unused __attribute__((__unused__))
+#endif
 
 // objc_direct needs the newest runtimes; plain methods do the same here.
 #undef SPU_OBJC_DIRECT
@@ -35,6 +41,9 @@
 #endif
 #ifndef NS_SWIFT_NONISOLATED
 #define NS_SWIFT_NONISOLATED
+#endif
+#ifndef NS_SWIFT_ASYNC
+#define NS_SWIFT_ASYNC(index)
 #endif
 #ifndef NS_SWIFT_NAME
 #define NS_SWIFT_NAME(name)
@@ -85,6 +94,10 @@
 #define NSXPCInterface SPUXPCInterface
 #define NSXPCListenerDelegate SPUXPCListenerDelegate
 
+// Key types that Apple's Foundation names and GNUstep's doesn't.
+typedef NSString *NSFileAttributeKey;
+typedef NSString *NSErrorUserInfoKey;
+
 #ifndef NSMultipleUnderlyingErrorsKey
 #define NSMultipleUnderlyingErrorsKey @"NSMultipleUnderlyingErrorsKey"
 #endif
@@ -94,6 +107,10 @@
 - (void)disableAutomaticTermination:(NSString *)reason;
 - (void)enableAutomaticTermination:(NSString *)reason;
 - (BOOL)isMacCatalystApp;
+@end
+
+@interface NSFileHandle (SPUGNUstep)
+- (BOOL)closeAndReturnError:(NSError * _Nullable __autoreleasing * _Nullable)error;
 @end
 
 // Sparkle hands a download to Autoupdate as a bookmark: here, its path.

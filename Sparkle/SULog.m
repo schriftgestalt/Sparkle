@@ -7,11 +7,36 @@
 //
 
 #include "SULog.h"
+#ifdef GNUSTEP
+#include <syslog.h>
+#else
 #include <os/log.h>
+#endif
 
 
 #include "AppKitPrevention.h"
 
+#ifdef GNUSTEP
+// The system log (journald) stands in for os_log.
+void SULog(SULogLevel level, NSString *format, ...)
+{
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        openlog(SPARKLE_BUNDLE_IDENTIFIER, LOG_PID, LOG_USER);
+    });
+
+    va_list ap;
+    va_start(ap, format);
+    NSString *logMessage = [[NSString alloc] initWithFormat:format arguments:ap];
+    va_end(ap);
+
+    int priority = (level == SULogLevelError) ? LOG_ERR : LOG_NOTICE;
+    syslog(priority, "%s", logMessage.UTF8String);
+#if DEBUG
+    fprintf(stderr, "Sparkle: %s\n", logMessage.UTF8String);
+#endif
+}
+#else
 void SULog(SULogLevel level, NSString *format, ...)
 {
     static dispatch_once_t onceToken;
@@ -48,3 +73,4 @@ void SULog(SULogLevel level, NSString *format, ...)
 #pragma clang diagnostic pop
     }
 }
+#endif

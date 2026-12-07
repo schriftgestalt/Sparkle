@@ -9,8 +9,10 @@
 #import "SUUnarchiver.h"
 #import "SUUnarchiverProtocol.h"
 #import "SUPipedUnarchiver.h"
+#ifndef GNUSTEP
 #import "SUDiskImageUnarchiver.h"
 #import "SUBinaryDeltaUnarchiver.h"
+#endif
 #import "SUFlatPackageUnarchiver.h"
 
 
@@ -23,6 +25,8 @@
     if ([SUPipedUnarchiver canUnarchivePath:path]) {
         return [[SUPipedUnarchiver alloc] initWithArchivePath:path extractionDirectory:extractionDirectory];
     }
+#ifndef GNUSTEP
+    // Disk images need hdiutil; delta updates aren't built for Linux yet.
     else if ([SUDiskImageUnarchiver canUnarchivePath:path]) {
         return [[SUDiskImageUnarchiver alloc] initWithArchivePath:path extractionDirectory:extractionDirectory decryptionPassword:decryptionPassword];
     }
@@ -31,6 +35,7 @@
         NSString *nonNullHostPath = hostPath;
         return [[SUBinaryDeltaUnarchiver alloc] initWithArchivePath:path extractionDirectory:extractionDirectory updateHostBundlePath:nonNullHostPath];
     }
+#endif
 #if SPARKLE_BUILD_PACKAGE_SUPPORT
     else if ([SUFlatPackageUnarchiver canUnarchivePath:path]) {
         // Flat packages are only supported for guided packaage installs

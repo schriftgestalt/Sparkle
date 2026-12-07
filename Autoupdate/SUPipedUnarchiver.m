@@ -23,6 +23,23 @@
 // pipingData == NO is only supported for zip archives
 static NSArray<NSString *> * _Nullable argumentsConformingToTypeOfPath(NSString *path, BOOL pipingData, NSString * __autoreleasing *outCommand)
 {
+#ifdef GNUSTEP
+    // GNU tar is told the compression: it can't tell it from a pipe. unzip can't read a pipe, so zip
+    // archives are extracted from their file. Apple Archives can't be extracted.
+    NSMutableDictionary <NSString *, NSArray<NSString *> *> *extractCommandDictionary =
+    [@{
+      @".zip" : @[@"/usr/bin/unzip", @"-q", path, @"-d"],
+      @".tar" : @[@"/usr/bin/tar", @"-xC"],
+      @".tar.gz" : @[@"/usr/bin/tar", @"-zxC"],
+      @".tgz" : @[@"/usr/bin/tar", @"-zxC"],
+      @".tar.bz2" : @[@"/usr/bin/tar", @"-jxC"],
+      @".tbz" : @[@"/usr/bin/tar", @"-jxC"],
+      @".tar.xz" : @[@"/usr/bin/tar", @"-JxC"],
+      @".txz" : @[@"/usr/bin/tar", @"-JxC"],
+      @".tar.lzma" : @[@"/usr/bin/tar", @"--lzma", @"-xC"],
+    } mutableCopy];
+    (void)pipingData;
+#else
     NSArray <NSString *> *extractTGZ = @[@"/usr/bin/tar", @"-zxC"];
     NSArray <NSString *> *extractTBZ = @[@"/usr/bin/tar", @"-jxC"];
     NSArray <NSString *> *extractTXZ = extractTGZ;
@@ -47,6 +64,7 @@ static NSArray<NSString *> * _Nullable argumentsConformingToTypeOfPath(NSString 
         @".aar" : extractAppleArchive,
         @".yaa" : extractAppleArchive,
     }];
+#endif
     
     NSString *lastPathComponent = [path lastPathComponent];
     for (NSString *currentType in extractCommandDictionary)
@@ -90,8 +108,13 @@ static NSArray<NSString *> * _Nullable argumentsConformingToTypeOfPath(NSString 
 
 - (void)unarchiveWithCompletionBlock:(void (^)(NSError * _Nullable))completionBlock progressBlock:(void (^ _Nullable)(double))progressBlock waitForCleanup:(BOOL)__unused waitForCleanup
 {
+#ifdef GNUSTEP
+    BOOL pipingData = ![_archivePath.pathExtension isEqualToString:@"zip"];
+#else
+    BOOL pipingData = YES;
+#endif
     NSString *command = nil;
-    NSArray<NSString *> *arguments = argumentsConformingToTypeOfPath(_archivePath, YES, &command);
+    NSArray<NSString *> *arguments = argumentsConformingToTypeOfPath(_archivePath, pipingData, &command);
     assert(arguments != nil);
     assert(command != nil);
     
@@ -99,7 +122,7 @@ static NSArray<NSString *> * _Nullable argumentsConformingToTypeOfPath(NSString 
         @autoreleasepool {
             SUUnarchiverNotifier *notifier = [[SUUnarchiverNotifier alloc] initWithCompletionBlock:completionBlock progressBlock:progressBlock];
             NSError *extractError = nil;
-            if ([self extractArchivePipingData:YES command:command arguments:arguments notifier:notifier error:&extractError]) {
+            if ([self extractArchivePipingData:pipingData command:command arguments:arguments notifier:notifier error:&extractError]) {
                 [notifier notifySuccess];
             } else {
                 // If we fail due to an IO PIPE write failure for zip files,
@@ -110,7 +133,11 @@ static NSArray<NSString *> * _Nullable argumentsConformingToTypeOfPath(NSString 
                 // Note this bug is fixed on macOS 15+, so this workaround is not needed there.
                 // https://github.com/sparkle-project/Sparkle/issues/2544
                 BOOL useNonPipingWorkaround;
+#ifdef GNUSTEP
+                if (YES) {
+#else
                 if (@available(macOS 15, *)) {
+#endif
                     useNonPipingWorkaround = NO;
                 } else {
                     NSError *underlyingError = extractError.userInfo[NSUnderlyingErrorKey];
