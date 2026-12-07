@@ -27,6 +27,21 @@
 
 @end
 
+// GNUstep's NSURL archives only its base URL and relative string, which is safe
+// to decode, but it doesn't adopt NSSecureCoding. Appcast items and download data
+// that Sparkle's processes exchange contain URLs.
+@interface NSURL (SPUGNUstepSecureCoding) <NSSecureCoding>
+@end
+
+@implementation NSURL (SPUGNUstepSecureCoding)
+
++ (BOOL)supportsSecureCoding
+{
+    return YES;
+}
+
+@end
+
 @implementation NSURL (SPUGNUstep)
 
 - (NSData *)bookmarkDataWithOptions:(NSURLBookmarkCreationOptions)__unused options includingResourceValuesForKeys:(NSArray<NSString *> *)__unused keys relativeToURL:(NSURL *)__unused relativeURL error:(NSError * __autoreleasing *)error

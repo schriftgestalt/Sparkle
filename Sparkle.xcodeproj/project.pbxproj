@@ -507,6 +507,116 @@
 		F8761EB31ADC50EB000C9034 /* SparkleTestCodeSignApp.zip in Resources */ = {isa = PBXBuildFile; fileRef = F8761EB21ADC50EB000C9034 /* SparkleTestCodeSignApp.zip */; };
 		FA30773D24CBC295007BA37D /* testlocalizedreleasenotesappcast.xml in Resources */ = {isa = PBXBuildFile; fileRef = FA30773C24CBC295007BA37D /* testlocalizedreleasenotesappcast.xml */; };
 		FA30773F24CBC3E9007BA37D /* URL+Hashing.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA30773E24CBC3E9007BA37D /* URL+Hashing.swift */; };
+		E5A10000000000000000000F /* SPUAppcastItemState.m in Sources */ = {isa = PBXBuildFile; fileRef = 72EF30BB2675CF38008CE987 /* SPUAppcastItemState.m */; };
+		E5A100000000000000000010 /* SPUAppcastItemStateResolver.m in Sources */ = {isa = PBXBuildFile; fileRef = 72EF30BC2675CF38008CE987 /* SPUAppcastItemStateResolver.m */; };
+		E5A100000000000000000011 /* SUOperatingSystem.m in Sources */ = {isa = PBXBuildFile; fileRef = 726F2CE41BC9C33D001971A4 /* SUOperatingSystem.m */; };
+		E5A100000000000000000012 /* AppInstaller.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E5A11D3D8A7E00D1BF90 /* AppInstaller.m */; };
+		E5A100000000000000000013 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E59E1D3D8A6F00D1BF90 /* main.m */; };
+		E5A100000000000000000014 /* SPUInstallationInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E5B51D3D8AEE00D1BF90 /* SPUInstallationInfo.m */; };
+		E5A100000000000000000015 /* SPUInstallationInputData.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E5AD1D3D8AB700D1BF90 /* SPUInstallationInputData.m */; };
+		E5A100000000000000000016 /* SPULocalCacheDirectory.m in Sources */ = {isa = PBXBuildFile; fileRef = 721BC20D1D1CDE55002BC71E /* SPULocalCacheDirectory.m */; };
+		E5A100000000000000000017 /* SPUMessageTypes.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E5B01D3D8AD500D1BF90 /* SPUMessageTypes.m */; };
+		E5A100000000000000000018 /* SPUSecureCoding.m in Sources */ = {isa = PBXBuildFile; fileRef = 726E075B1CA3A6D6001A286B /* SPUSecureCoding.m */; };
+		E5A100000000000000000019 /* SUAppcastItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 61B5FC5409C5182000B25A18 /* SUAppcastItem.m */; };
+		E5A10000000000000000001A /* SUConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = 61299A5F09CA6EB100B7442F /* SUConstants.m */; };
+		E5A10000000000000000001B /* SPUVerifierInformation.m in Sources */ = {isa = PBXBuildFile; fileRef = 72D04F3C2B094C8400A6DEAA /* SPUVerifierInformation.m */; };
+		E5A10000000000000000001C /* SUSignatureVerifier.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E59B1D3D8A5A00D1BF90 /* SUSignatureVerifier.m */; };
+		E5A10000000000000000001D /* SUFileManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E5E41D3D90AA00D1BF90 /* SUFileManager.m */; };
+		E5A10000000000000000001E /* SULog+NSError.m in Sources */ = {isa = PBXBuildFile; fileRef = 727F340A2605321D00020E85 /* SULog+NSError.m */; };
+		E5A10000000000000000001F /* SUHost.m in Sources */ = {isa = PBXBuildFile; fileRef = 61EF67550E25B58D00F754E0 /* SUHost.m */; };
+		E5A100000000000000000020 /* SUInstaller.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E5BD1D3D8B2700D1BF90 /* SUInstaller.m */; };
+		E5A100000000000000000021 /* SUSignatures.m in Sources */ = {isa = PBXBuildFile; fileRef = EA1E286D22B665E8004AA304 /* SUSignatures.m */; };
+		E5A100000000000000000022 /* SPUExtractSignedFeed.m in Sources */ = {isa = PBXBuildFile; fileRef = 72C56E082EFDFB850005A484 /* SPUExtractSignedFeed.m */; };
+		E5A100000000000000000023 /* SULog.m in Sources */ = {isa = PBXBuildFile; fileRef = 55C14F05136EF6DB00649790 /* SULog.m */; };
+		E5A100000000000000000024 /* SUPipedUnarchiver.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E5831D3D89B300D1BF90 /* SUPipedUnarchiver.m */; };
+		E5A100000000000000000025 /* SUPlainInstaller.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E5C11D3D8B2700D1BF90 /* SUPlainInstaller.m */; };
+		E5A100000000000000000026 /* SUStandardVersionComparator.m in Sources */ = {isa = PBXBuildFile; fileRef = 61A225A30D1C4AC000430CCD /* SUStandardVersionComparator.m */; };
+		E5A100000000000000000027 /* SUUnarchiver.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E5851D3D89B300D1BF90 /* SUUnarchiver.m */; };
+		E5A100000000000000000028 /* SUUnarchiverNotifier.m in Sources */ = {isa = PBXBuildFile; fileRef = 72316BD21E0DA8430039EFD9 /* SUUnarchiverNotifier.m */; };
+		E5A100000000000000000029 /* SUUpdateValidator.m in Sources */ = {isa = PBXBuildFile; fileRef = 729924931DF4A45000DBCDF5 /* SUUpdateValidator.m */; };
+		E5A10000000000000000002A /* SUNormalization.m in Sources */ = {isa = PBXBuildFile; fileRef = 722FB7E4260EE53F00EB571C /* SUNormalization.m */; };
+		E5A10000000000000000002B /* AgentConnectionGNUstep.m in Sources */ = {isa = PBXBuildFile; fileRef = E5A100000000000000000001 /* AgentConnectionGNUstep.m */; };
+		E5A10000000000000000002C /* StatusInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E5A41D3D8A8A00D1BF90 /* StatusInfo.m */; };
+		E5A10000000000000000002D /* SPUXPCConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = E5A100000000000000000008 /* SPUXPCConnection.m */; };
+		E5A10000000000000000002E /* SPUGNUstepCompat.m in Sources */ = {isa = PBXBuildFile; fileRef = E5A100000000000000000003 /* SPUGNUstepCompat.m */; };
+		E5A10000000000000000002F /* SPUGNUstepProcess.m in Sources */ = {isa = PBXBuildFile; fileRef = E5A100000000000000000006 /* SPUGNUstepProcess.m */; };
+		E5A100000000000000000030 /* SUCodeSigningVerifierGNUstep.m in Sources */ = {isa = PBXBuildFile; fileRef = E5A100000000000000000009 /* SUCodeSigningVerifierGNUstep.m */; };
+		E5A100000000000000000032 /* libed25519.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EA1E282D22B660BE004AA304 /* libed25519.a */; };
+		E5A100000000000000000033 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0867D69BFE84028FC02AAC07 /* Foundation.framework */; };
+		E5A10000000000000000003E /* SPUExtractSignedFeed.m in Sources */ = {isa = PBXBuildFile; fileRef = 72C56E082EFDFB850005A484 /* SPUExtractSignedFeed.m */; };
+		E5A10000000000000000003F /* SPUVerifierInformation.m in Sources */ = {isa = PBXBuildFile; fileRef = 72D04F3C2B094C8400A6DEAA /* SPUVerifierInformation.m */; };
+		E5A100000000000000000040 /* SUSignatureVerifier.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E59B1D3D8A5A00D1BF90 /* SUSignatureVerifier.m */; };
+		E5A100000000000000000041 /* SPUAutomaticUpdateDriver.m in Sources */ = {isa = PBXBuildFile; fileRef = 72B767E51C9CFD7200A07552 /* SPUAutomaticUpdateDriver.m */; };
+		E5A100000000000000000042 /* SPUBasicUpdateDriver.m in Sources */ = {isa = PBXBuildFile; fileRef = 72B767D51C9C8B5C00A07552 /* SPUBasicUpdateDriver.m */; };
+		E5A100000000000000000043 /* SPUCoreBasedUpdateDriver.m in Sources */ = {isa = PBXBuildFile; fileRef = 72B767E11C9CE90A00A07552 /* SPUCoreBasedUpdateDriver.m */; };
+		E5A100000000000000000044 /* SPUDownloadData.m in Sources */ = {isa = PBXBuildFile; fileRef = 72F9EC431D5E9ED8004AC8B6 /* SPUDownloadData.m */; };
+		E5A100000000000000000045 /* SPUDownloadDriver.m in Sources */ = {isa = PBXBuildFile; fileRef = 7229E1BC1C98EFF200CB50D0 /* SPUDownloadDriver.m */; };
+		E5A100000000000000000046 /* SPUDownloader.m in Sources */ = {isa = PBXBuildFile; fileRef = 723B5DA31CF7AB0100365F95 /* SPUDownloader.m */; };
+		E5A100000000000000000047 /* SPUInstallationInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E5B51D3D8AEE00D1BF90 /* SPUInstallationInfo.m */; };
+		E5A100000000000000000048 /* SPUInstallationInputData.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E5AD1D3D8AB700D1BF90 /* SPUInstallationInputData.m */; };
+		E5A100000000000000000049 /* SPUInstallerDriver.m in Sources */ = {isa = PBXBuildFile; fileRef = 72B767CD1C9B924900A07552 /* SPUInstallerDriver.m */; };
+		E5A10000000000000000004A /* SPUAppcastItemState.m in Sources */ = {isa = PBXBuildFile; fileRef = 72EF30BB2675CF38008CE987 /* SPUAppcastItemState.m */; };
+		E5A10000000000000000004B /* SPULocalCacheDirectory.m in Sources */ = {isa = PBXBuildFile; fileRef = 721BC20D1D1CDE55002BC71E /* SPULocalCacheDirectory.m */; };
+		E5A10000000000000000004C /* SPUMessageTypes.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E5B01D3D8AD500D1BF90 /* SPUMessageTypes.m */; };
+		E5A10000000000000000004D /* SPUInformationalUpdate.m in Sources */ = {isa = PBXBuildFile; fileRef = 72B3DECC1E23479000457642 /* SPUInformationalUpdate.m */; };
+		E5A10000000000000000004E /* SPUProbeInstallStatus.m in Sources */ = {isa = PBXBuildFile; fileRef = 728337A51C9E6FF40085AA99 /* SPUProbeInstallStatus.m */; };
+		E5A10000000000000000004F /* SPUProbingUpdateDriver.m in Sources */ = {isa = PBXBuildFile; fileRef = 72B767D11C9C7B9300A07552 /* SPUProbingUpdateDriver.m */; };
+		E5A100000000000000000050 /* SPUScheduledUpdateDriver.m in Sources */ = {isa = PBXBuildFile; fileRef = 7229E1B81C97CC4D00CB50D0 /* SPUScheduledUpdateDriver.m */; };
+		E5A100000000000000000051 /* SPUSecureCoding.m in Sources */ = {isa = PBXBuildFile; fileRef = 726E075B1CA3A6D6001A286B /* SPUSecureCoding.m */; };
+		E5A100000000000000000052 /* SPUStandardUpdaterController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7246E0A21C83B685003B4E75 /* SPUStandardUpdaterController.m */; };
+		E5A100000000000000000053 /* SPUStandardUserDriver.m in Sources */ = {isa = PBXBuildFile; fileRef = 725CB9591C7121830064365A /* SPUStandardUserDriver.m */; };
+		E5A100000000000000000054 /* SPUUIBasedUpdateDriver.m in Sources */ = {isa = PBXBuildFile; fileRef = 72B767D91C9CD2E400A07552 /* SPUUIBasedUpdateDriver.m */; };
+		E5A100000000000000000055 /* SPUUpdatePermissionRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 72DBA37C1D60CC34002594A8 /* SPUUpdatePermissionRequest.m */; };
+		E5A100000000000000000056 /* SPUAppcastItemStateResolver.m in Sources */ = {isa = PBXBuildFile; fileRef = 72EF30BC2675CF38008CE987 /* SPUAppcastItemStateResolver.m */; };
+		E5A100000000000000000057 /* SPUUpdater.m in Sources */ = {isa = PBXBuildFile; fileRef = 61B5F8E409C4CE3C00B25A18 /* SPUUpdater.m */; };
+		E5A100000000000000000058 /* SPUUpdaterCycle.m in Sources */ = {isa = PBXBuildFile; fileRef = 720E217A1D0D00BF003A311C /* SPUUpdaterCycle.m */; };
+		E5A100000000000000000059 /* SPUStandardVersionDisplay.m in Sources */ = {isa = PBXBuildFile; fileRef = 72AEB1D329A1A74E0033883E /* SPUStandardVersionDisplay.m */; };
+		E5A10000000000000000005A /* SPUUpdaterSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = 726E078C1CA891E9001A286B /* SPUUpdaterSettings.m */; };
+		E5A10000000000000000005B /* SUPhasedUpdateGroupInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 721D588C25BE59F900D23BEA /* SUPhasedUpdateGroupInfo.m */; };
+		E5A10000000000000000005C /* SPUUpdaterTimer.m in Sources */ = {isa = PBXBuildFile; fileRef = 72F9EC3E1D5E823F004AC8B6 /* SPUUpdaterTimer.m */; };
+		E5A10000000000000000005D /* SPUUserInitiatedUpdateDriver.m in Sources */ = {isa = PBXBuildFile; fileRef = 72B767DD1C9CDB9700A07552 /* SPUUserInitiatedUpdateDriver.m */; };
+		E5A10000000000000000005E /* SPUXPCServiceInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 72F94F571CC44DE1002DEE68 /* SPUXPCServiceInfo.m */; };
+		E5A10000000000000000005F /* SUAppcast.m in Sources */ = {isa = PBXBuildFile; fileRef = 61B5FB9509C4F04600B25A18 /* SUAppcast.m */; };
+		E5A100000000000000000060 /* SUAppcastDriver.m in Sources */ = {isa = PBXBuildFile; fileRef = 72B767C91C9B707000A07552 /* SUAppcastDriver.m */; };
+		E5A100000000000000000061 /* SUAppcastItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 61B5FC5409C5182000B25A18 /* SUAppcastItem.m */; };
+		E5A100000000000000000062 /* SPUSkippedUpdate.m in Sources */ = {isa = PBXBuildFile; fileRef = 7269E493264798200088C213 /* SPUSkippedUpdate.m */; };
+		E5A100000000000000000063 /* SPUUserUpdateState.m in Sources */ = {isa = PBXBuildFile; fileRef = 7269E4992648F7C00088C213 /* SPUUserUpdateState.m */; };
+		E5A100000000000000000064 /* SUApplicationInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 725602D41C83551C00DAA70E /* SUApplicationInfo.m */; };
+		E5A100000000000000000065 /* SUConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = 61299A5F09CA6EB100B7442F /* SUConstants.m */; };
+		E5A100000000000000000066 /* SUFileManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 7267E5E41D3D90AA00D1BF90 /* SUFileManager.m */; };
+		E5A100000000000000000067 /* SUHost.m in Sources */ = {isa = PBXBuildFile; fileRef = 61EF67550E25B58D00F754E0 /* SUHost.m */; };
+		E5A100000000000000000068 /* SUInstallerConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 724BB3701D31D0B7005D534A /* SUInstallerConnection.m */; };
+		E5A100000000000000000069 /* SUInstallerLauncher.m in Sources */ = {isa = PBXBuildFile; fileRef = 726E07B11CAF08D6001A286B /* SUInstallerLauncher.m */; };
+		E5A10000000000000000006A /* SUInstallerStatus.m in Sources */ = {isa = PBXBuildFile; fileRef = 724BB3971D333832005D534A /* SUInstallerStatus.m */; };
+		E5A10000000000000000006B /* SULog.m in Sources */ = {isa = PBXBuildFile; fileRef = 55C14F05136EF6DB00649790 /* SULog.m */; };
+		E5A10000000000000000006C /* SUOperatingSystem.m in Sources */ = {isa = PBXBuildFile; fileRef = 726F2CE41BC9C33D001971A4 /* SUOperatingSystem.m */; };
+		E5A10000000000000000006D /* SUStandardVersionComparator.m in Sources */ = {isa = PBXBuildFile; fileRef = 61A225A30D1C4AC000430CCD /* SUStandardVersionComparator.m */; };
+		E5A10000000000000000006E /* SULog+NSError.m in Sources */ = {isa = PBXBuildFile; fileRef = 727F340A2605321D00020E85 /* SULog+NSError.m */; };
+		E5A10000000000000000006F /* SUSignatures.m in Sources */ = {isa = PBXBuildFile; fileRef = EA1E286D22B665E8004AA304 /* SUSignatures.m */; };
+		E5A100000000000000000070 /* SUTextViewReleaseNotesView.m in Sources */ = {isa = PBXBuildFile; fileRef = 7286EE5E28CEC84900163C1D /* SUTextViewReleaseNotesView.m */; };
+		E5A100000000000000000071 /* SUStatusController.m in Sources */ = {isa = PBXBuildFile; fileRef = 6196CFE409C71ADE000DC222 /* SUStatusController.m */; };
+		E5A100000000000000000072 /* SPUDownloadedUpdate.m in Sources */ = {isa = PBXBuildFile; fileRef = 72B3DEC81E23472200457642 /* SPUDownloadedUpdate.m */; };
+		E5A100000000000000000073 /* SPUNoUpdateFoundInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 72AEB1D729A1CB510033883E /* SPUNoUpdateFoundInfo.m */; };
+		E5A100000000000000000074 /* SUSystemProfiler.m in Sources */ = {isa = PBXBuildFile; fileRef = 61A2279B0D1CEE7600430CCD /* SUSystemProfiler.m */; };
+		E5A100000000000000000075 /* SUUpdateAlert.m in Sources */ = {isa = PBXBuildFile; fileRef = 61B5FCA109C5228F00B25A18 /* SUUpdateAlert.m */; };
+		E5A100000000000000000076 /* SUUpdatePermissionPrompt.m in Sources */ = {isa = PBXBuildFile; fileRef = 612DCBAE0D488BC60015DBEA /* SUUpdatePermissionPrompt.m */; };
+		E5A100000000000000000077 /* SUUpdatePermissionResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 72A450521C69A68900D67EEA /* SUUpdatePermissionResponse.m */; };
+		E5A100000000000000000078 /* SPUUserAgent+Private.m in Sources */ = {isa = PBXBuildFile; fileRef = 729F7EAE273F1840004592DC /* SPUUserAgent+Private.m */; };
+		E5A100000000000000000079 /* SUUpdater.m in Sources */ = {isa = PBXBuildFile; fileRef = 72F9EBE11D517E2F004AC8B6 /* SUUpdater.m */; };
+		E5A10000000000000000007A /* SUXPCInstallerConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 724BB3861D32A167005D534A /* SUXPCInstallerConnection.m */; };
+		E5A10000000000000000007B /* SUXPCInstallerStatus.m in Sources */ = {isa = PBXBuildFile; fileRef = 724BB3A71D33461B005D534A /* SUXPCInstallerStatus.m */; };
+		E5A10000000000000000007C /* SUReleaseNotesCommon.m in Sources */ = {isa = PBXBuildFile; fileRef = 723AC00F259DBDAA00BDB4FA /* SUReleaseNotesCommon.m */; };
+		E5A10000000000000000007D /* SPUXPCConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = E5A100000000000000000008 /* SPUXPCConnection.m */; };
+		E5A10000000000000000007E /* SPUGNUstepCompat.m in Sources */ = {isa = PBXBuildFile; fileRef = E5A100000000000000000003 /* SPUGNUstepCompat.m */; };
+		E5A10000000000000000007F /* SPUGNUstepProcess.m in Sources */ = {isa = PBXBuildFile; fileRef = E5A100000000000000000006 /* SPUGNUstepProcess.m */; };
+		E5A100000000000000000080 /* SUCodeSigningVerifierGNUstep.m in Sources */ = {isa = PBXBuildFile; fileRef = E5A100000000000000000009 /* SUCodeSigningVerifierGNUstep.m */; };
+		E5A100000000000000000082 /* libed25519.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EA1E282D22B660BE004AA304 /* libed25519.a */; };
+		E5A100000000000000000083 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0867D69BFE84028FC02AAC07 /* Foundation.framework */; };
+		E5A100000000000000000086 /* Sparkle.strings in Resources */ = {isa = PBXBuildFile; fileRef = 61AAE8220A321A7F00D8810D /* Sparkle.strings */; };
+		E5A100000000000000000087 /* ReleaseNotesColorStyle.css in Resources */ = {isa = PBXBuildFile; fileRef = 1EAA4C8A2132C7BF00604473 /* ReleaseNotesColorStyle.css */; };
+		E5A100000000000000000088 /* SUUpdateAlert.xib in Resources */ = {isa = PBXBuildFile; fileRef = 72FE54412E56A14100227A91 /* SUUpdateAlert.xib */; };
+		E5A100000000000000000089 /* SUStatus.xib in Resources */ = {isa = PBXBuildFile; fileRef = 566A90D62FA138EA00D80C62 /* SUStatus.xib */; };
+		E5A10000000000000000008A /* SUUpdatePermissionPrompt.xib in Resources */ = {isa = PBXBuildFile; fileRef = 729C51272E58015600D7365A /* SUUpdatePermissionPrompt.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -782,6 +892,27 @@
 			proxyType = 1;
 			remoteGlobalIDString = EA1E285D22B66487004AA304;
 			remoteInfo = generate_keys;
+		};
+		E5A100000000000000000035 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0867D690FE84028FC02AAC07 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EA1E282C22B660BE004AA304;
+			remoteInfo = "ed25519";
+		};
+		E5A10000000000000000008B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0867D690FE84028FC02AAC07 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EA1E282C22B660BE004AA304;
+			remoteInfo = "ed25519";
+		};
+		E5A10000000000000000008D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0867D690FE84028FC02AAC07 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E5A100000000000000000037;
+			remoteInfo = "Autoupdate Linux";
 		};
 /* End PBXContainerItemProxy section */
 
@@ -1465,6 +1596,18 @@
 		FA3AAF3B1050B273004B3130 /* ConfigUnitTest.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = ConfigUnitTest.xcconfig; sourceTree = "<group>"; };
 		FE5536F517A2C6A7007CB333 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Sparkle.strings; sourceTree = "<group>"; };
 		FE5536F617A2C6AB007CB333 /* sk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sk; path = sk.lproj/Sparkle.strings; sourceTree = "<group>"; };
+		E5A100000000000000000001 /* AgentConnectionGNUstep.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AgentConnectionGNUstep.m; sourceTree = "<group>"; };
+		E5A100000000000000000002 /* ConfigLinux.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ConfigLinux.xcconfig; sourceTree = "<group>"; };
+		E5A100000000000000000003 /* SPUGNUstepCompat.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SPUGNUstepCompat.m; sourceTree = "<group>"; };
+		E5A100000000000000000004 /* SPUGNUstepPrefix.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SPUGNUstepPrefix.h; sourceTree = "<group>"; };
+		E5A100000000000000000005 /* SPUGNUstepProcess.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SPUGNUstepProcess.h; sourceTree = "<group>"; };
+		E5A100000000000000000006 /* SPUGNUstepProcess.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SPUGNUstepProcess.m; sourceTree = "<group>"; };
+		E5A100000000000000000007 /* SPUXPCConnection.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SPUXPCConnection.h; sourceTree = "<group>"; };
+		E5A100000000000000000008 /* SPUXPCConnection.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SPUXPCConnection.m; sourceTree = "<group>"; };
+		E5A100000000000000000009 /* SUCodeSigningVerifierGNUstep.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SUCodeSigningVerifierGNUstep.m; sourceTree = "<group>"; };
+		E5A10000000000000000000A /* lock.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = lock.h; sourceTree = "<group>"; };
+		E5A100000000000000000038 /* Autoupdate */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = Autoupdate; sourceTree = BUILT_PRODUCTS_DIR; };
+		E5A100000000000000000090 /* libSparkle.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libSparkle.a; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1642,6 +1785,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E5A100000000000000000031 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5A100000000000000000032 /* libed25519.a in Frameworks */,
+				E5A100000000000000000033 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E5A100000000000000000081 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5A100000000000000000082 /* libed25519.a in Frameworks */,
+				E5A100000000000000000083 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -1666,6 +1827,8 @@
 				EA1E282D22B660BE004AA304 /* libed25519.a */,
 				EA1E285E22B66487004AA304 /* generate_keys */,
 				EA1E287622B666EB004AA304 /* sign_update */,
+				E5A100000000000000000038 /* Autoupdate */,
+				E5A100000000000000000090 /* libSparkle.a */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1686,6 +1849,7 @@
 				726B2B5E1C645FC900388755 /* UI Tests */,
 				0867D69AFE84028FC02AAC07 /* Frameworks */,
 				034768DFFF38A50411DB9C8B /* Products */,
+				E5A10000000000000000000C /* GNUstep */,
 			);
 			indentWidth = 4;
 			name = Sparkle;
@@ -2498,6 +2662,31 @@
 			path = Configurations;
 			sourceTree = "<group>";
 		};
+		E5A10000000000000000000B /* os */ = {
+			isa = PBXGroup;
+			children = (
+				E5A10000000000000000000A /* lock.h */,
+			);
+			path = os;
+			sourceTree = "<group>";
+		};
+		E5A10000000000000000000C /* GNUstep */ = {
+			isa = PBXGroup;
+			children = (
+				E5A100000000000000000001 /* AgentConnectionGNUstep.m */,
+				E5A100000000000000000002 /* ConfigLinux.xcconfig */,
+				E5A100000000000000000003 /* SPUGNUstepCompat.m */,
+				E5A100000000000000000004 /* SPUGNUstepPrefix.h */,
+				E5A100000000000000000005 /* SPUGNUstepProcess.h */,
+				E5A100000000000000000006 /* SPUGNUstepProcess.m */,
+				E5A100000000000000000007 /* SPUXPCConnection.h */,
+				E5A100000000000000000008 /* SPUXPCConnection.m */,
+				E5A100000000000000000009 /* SUCodeSigningVerifierGNUstep.m */,
+				E5A10000000000000000000B /* os */,
+			);
+			path = GNUstep;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
@@ -2966,6 +3155,42 @@
 			productReference = EA1E287622B666EB004AA304 /* sign_update */;
 			productType = "com.apple.product-type.tool";
 		};
+		E5A100000000000000000037 /* Autoupdate Linux */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E5A10000000000000000003C /* Build configuration list for PBXNativeTarget "Autoupdate Linux" */;
+			buildPhases = (
+				E5A10000000000000000000E /* Sources */,
+				E5A100000000000000000031 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E5A100000000000000000036 /* PBXTargetDependency */,
+			);
+			name = "Autoupdate Linux";
+			productName = Autoupdate;
+			productReference = E5A100000000000000000038 /* Autoupdate */;
+			productType = "com.apple.product-type.tool";
+		};
+		E5A10000000000000000008F /* Sparkle Linux */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E5A100000000000000000094 /* Build configuration list for PBXNativeTarget "Sparkle Linux" */;
+			buildPhases = (
+				E5A10000000000000000003D /* Sources */,
+				E5A100000000000000000081 /* Frameworks */,
+				E5A100000000000000000085 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E5A10000000000000000008C /* PBXTargetDependency */,
+				E5A10000000000000000008E /* PBXTargetDependency */,
+			);
+			name = "Sparkle Linux";
+			productName = Sparkle;
+			productReference = E5A100000000000000000090 /* libSparkle.a */;
+			productType = "com.apple.product-type.library.static";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -3130,6 +3355,8 @@
 				EA1E287522B666EB004AA304 /* sign_update */,
 				EA1E280E22B64522004AA304 /* bsdiff */,
 				EA1E282C22B660BE004AA304 /* ed25519 */,
+				E5A10000000000000000008F /* Sparkle Linux */,
+				E5A100000000000000000037 /* Autoupdate Linux */,
 			);
 		};
 /* End PBXProject section */
@@ -3254,6 +3481,18 @@
 				566A90D72FA138EA00D80C62 /* SUStatus.xib in Resources */,
 				55C14BEF136EF21700649790 /* SUStatus_legacy.xib in Resources */,
 				729C51282E58015600D7365A /* SUUpdatePermissionPrompt.xib in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E5A100000000000000000085 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5A100000000000000000086 /* Sparkle.strings in Resources */,
+				E5A100000000000000000087 /* ReleaseNotesColorStyle.css in Resources */,
+				E5A100000000000000000088 /* SUUpdateAlert.xib in Resources */,
+				E5A100000000000000000089 /* SUStatus.xib in Resources */,
+				E5A10000000000000000008A /* SUUpdatePermissionPrompt.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3724,6 +3963,121 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E5A10000000000000000000E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5A10000000000000000000F /* SPUAppcastItemState.m in Sources */,
+				E5A100000000000000000010 /* SPUAppcastItemStateResolver.m in Sources */,
+				E5A100000000000000000011 /* SUOperatingSystem.m in Sources */,
+				E5A100000000000000000012 /* AppInstaller.m in Sources */,
+				E5A100000000000000000013 /* main.m in Sources */,
+				E5A100000000000000000014 /* SPUInstallationInfo.m in Sources */,
+				E5A100000000000000000015 /* SPUInstallationInputData.m in Sources */,
+				E5A100000000000000000016 /* SPULocalCacheDirectory.m in Sources */,
+				E5A100000000000000000017 /* SPUMessageTypes.m in Sources */,
+				E5A100000000000000000018 /* SPUSecureCoding.m in Sources */,
+				E5A100000000000000000019 /* SUAppcastItem.m in Sources */,
+				E5A10000000000000000001A /* SUConstants.m in Sources */,
+				E5A10000000000000000001B /* SPUVerifierInformation.m in Sources */,
+				E5A10000000000000000001C /* SUSignatureVerifier.m in Sources */,
+				E5A10000000000000000001D /* SUFileManager.m in Sources */,
+				E5A10000000000000000001E /* SULog+NSError.m in Sources */,
+				E5A10000000000000000001F /* SUHost.m in Sources */,
+				E5A100000000000000000020 /* SUInstaller.m in Sources */,
+				E5A100000000000000000021 /* SUSignatures.m in Sources */,
+				E5A100000000000000000022 /* SPUExtractSignedFeed.m in Sources */,
+				E5A100000000000000000023 /* SULog.m in Sources */,
+				E5A100000000000000000024 /* SUPipedUnarchiver.m in Sources */,
+				E5A100000000000000000025 /* SUPlainInstaller.m in Sources */,
+				E5A100000000000000000026 /* SUStandardVersionComparator.m in Sources */,
+				E5A100000000000000000027 /* SUUnarchiver.m in Sources */,
+				E5A100000000000000000028 /* SUUnarchiverNotifier.m in Sources */,
+				E5A100000000000000000029 /* SUUpdateValidator.m in Sources */,
+				E5A10000000000000000002A /* SUNormalization.m in Sources */,
+				E5A10000000000000000002B /* AgentConnectionGNUstep.m in Sources */,
+				E5A10000000000000000002C /* StatusInfo.m in Sources */,
+				E5A10000000000000000002D /* SPUXPCConnection.m in Sources */,
+				E5A10000000000000000002E /* SPUGNUstepCompat.m in Sources */,
+				E5A10000000000000000002F /* SPUGNUstepProcess.m in Sources */,
+				E5A100000000000000000030 /* SUCodeSigningVerifierGNUstep.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E5A10000000000000000003D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5A10000000000000000003E /* SPUExtractSignedFeed.m in Sources */,
+				E5A10000000000000000003F /* SPUVerifierInformation.m in Sources */,
+				E5A100000000000000000040 /* SUSignatureVerifier.m in Sources */,
+				E5A100000000000000000041 /* SPUAutomaticUpdateDriver.m in Sources */,
+				E5A100000000000000000042 /* SPUBasicUpdateDriver.m in Sources */,
+				E5A100000000000000000043 /* SPUCoreBasedUpdateDriver.m in Sources */,
+				E5A100000000000000000044 /* SPUDownloadData.m in Sources */,
+				E5A100000000000000000045 /* SPUDownloadDriver.m in Sources */,
+				E5A100000000000000000046 /* SPUDownloader.m in Sources */,
+				E5A100000000000000000047 /* SPUInstallationInfo.m in Sources */,
+				E5A100000000000000000048 /* SPUInstallationInputData.m in Sources */,
+				E5A100000000000000000049 /* SPUInstallerDriver.m in Sources */,
+				E5A10000000000000000004A /* SPUAppcastItemState.m in Sources */,
+				E5A10000000000000000004B /* SPULocalCacheDirectory.m in Sources */,
+				E5A10000000000000000004C /* SPUMessageTypes.m in Sources */,
+				E5A10000000000000000004D /* SPUInformationalUpdate.m in Sources */,
+				E5A10000000000000000004E /* SPUProbeInstallStatus.m in Sources */,
+				E5A10000000000000000004F /* SPUProbingUpdateDriver.m in Sources */,
+				E5A100000000000000000050 /* SPUScheduledUpdateDriver.m in Sources */,
+				E5A100000000000000000051 /* SPUSecureCoding.m in Sources */,
+				E5A100000000000000000052 /* SPUStandardUpdaterController.m in Sources */,
+				E5A100000000000000000053 /* SPUStandardUserDriver.m in Sources */,
+				E5A100000000000000000054 /* SPUUIBasedUpdateDriver.m in Sources */,
+				E5A100000000000000000055 /* SPUUpdatePermissionRequest.m in Sources */,
+				E5A100000000000000000056 /* SPUAppcastItemStateResolver.m in Sources */,
+				E5A100000000000000000057 /* SPUUpdater.m in Sources */,
+				E5A100000000000000000058 /* SPUUpdaterCycle.m in Sources */,
+				E5A100000000000000000059 /* SPUStandardVersionDisplay.m in Sources */,
+				E5A10000000000000000005A /* SPUUpdaterSettings.m in Sources */,
+				E5A10000000000000000005B /* SUPhasedUpdateGroupInfo.m in Sources */,
+				E5A10000000000000000005C /* SPUUpdaterTimer.m in Sources */,
+				E5A10000000000000000005D /* SPUUserInitiatedUpdateDriver.m in Sources */,
+				E5A10000000000000000005E /* SPUXPCServiceInfo.m in Sources */,
+				E5A10000000000000000005F /* SUAppcast.m in Sources */,
+				E5A100000000000000000060 /* SUAppcastDriver.m in Sources */,
+				E5A100000000000000000061 /* SUAppcastItem.m in Sources */,
+				E5A100000000000000000062 /* SPUSkippedUpdate.m in Sources */,
+				E5A100000000000000000063 /* SPUUserUpdateState.m in Sources */,
+				E5A100000000000000000064 /* SUApplicationInfo.m in Sources */,
+				E5A100000000000000000065 /* SUConstants.m in Sources */,
+				E5A100000000000000000066 /* SUFileManager.m in Sources */,
+				E5A100000000000000000067 /* SUHost.m in Sources */,
+				E5A100000000000000000068 /* SUInstallerConnection.m in Sources */,
+				E5A100000000000000000069 /* SUInstallerLauncher.m in Sources */,
+				E5A10000000000000000006A /* SUInstallerStatus.m in Sources */,
+				E5A10000000000000000006B /* SULog.m in Sources */,
+				E5A10000000000000000006C /* SUOperatingSystem.m in Sources */,
+				E5A10000000000000000006D /* SUStandardVersionComparator.m in Sources */,
+				E5A10000000000000000006E /* SULog+NSError.m in Sources */,
+				E5A10000000000000000006F /* SUSignatures.m in Sources */,
+				E5A100000000000000000070 /* SUTextViewReleaseNotesView.m in Sources */,
+				E5A100000000000000000071 /* SUStatusController.m in Sources */,
+				E5A100000000000000000072 /* SPUDownloadedUpdate.m in Sources */,
+				E5A100000000000000000073 /* SPUNoUpdateFoundInfo.m in Sources */,
+				E5A100000000000000000074 /* SUSystemProfiler.m in Sources */,
+				E5A100000000000000000075 /* SUUpdateAlert.m in Sources */,
+				E5A100000000000000000076 /* SUUpdatePermissionPrompt.m in Sources */,
+				E5A100000000000000000077 /* SUUpdatePermissionResponse.m in Sources */,
+				E5A100000000000000000078 /* SPUUserAgent+Private.m in Sources */,
+				E5A100000000000000000079 /* SUUpdater.m in Sources */,
+				E5A10000000000000000007A /* SUXPCInstallerConnection.m in Sources */,
+				E5A10000000000000000007B /* SUXPCInstallerStatus.m in Sources */,
+				E5A10000000000000000007C /* SUReleaseNotesCommon.m in Sources */,
+				E5A10000000000000000007D /* SPUXPCConnection.m in Sources */,
+				E5A10000000000000000007E /* SPUGNUstepCompat.m in Sources */,
+				E5A10000000000000000007F /* SPUGNUstepProcess.m in Sources */,
+				E5A100000000000000000080 /* SUCodeSigningVerifierGNUstep.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -3921,6 +4275,21 @@
 			isa = PBXTargetDependency;
 			target = EA1E285D22B66487004AA304 /* generate_keys */;
 			targetProxy = FA344BA624C869A300B2A401 /* PBXContainerItemProxy */;
+		};
+		E5A100000000000000000036 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EA1E282C22B660BE004AA304 /* ed25519 */;
+			targetProxy = E5A100000000000000000035 /* PBXContainerItemProxy */;
+		};
+		E5A10000000000000000008C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EA1E282C22B660BE004AA304 /* ed25519 */;
+			targetProxy = E5A10000000000000000008B /* PBXContainerItemProxy */;
+		};
+		E5A10000000000000000008E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E5A100000000000000000037 /* Autoupdate Linux */;
+			targetProxy = E5A10000000000000000008D /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -4482,6 +4851,60 @@
 			};
 			name = Release;
 		};
+		E5A100000000000000000039 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E5A100000000000000000002 /* ConfigLinux.xcconfig */;
+			buildSettings = {
+				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited) BUILDING_SPARKLE_SOURCES_EXTERNALLY=1";
+				PRODUCT_NAME = "$(SPARKLE_RELAUNCH_TOOL_NAME)";
+			};
+			name = Debug;
+		};
+		E5A10000000000000000003A /* Coverage */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E5A100000000000000000002 /* ConfigLinux.xcconfig */;
+			buildSettings = {
+				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited) BUILDING_SPARKLE_SOURCES_EXTERNALLY=1";
+				PRODUCT_NAME = "$(SPARKLE_RELAUNCH_TOOL_NAME)";
+			};
+			name = Coverage;
+		};
+		E5A10000000000000000003B /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E5A100000000000000000002 /* ConfigLinux.xcconfig */;
+			buildSettings = {
+				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited) BUILDING_SPARKLE_SOURCES_EXTERNALLY=1";
+				PRODUCT_NAME = "$(SPARKLE_RELAUNCH_TOOL_NAME)";
+			};
+			name = Release;
+		};
+		E5A100000000000000000091 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E5A100000000000000000002 /* ConfigLinux.xcconfig */;
+			buildSettings = {
+				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited) BUILDING_SPARKLE=1";
+				PRODUCT_NAME = Sparkle;
+			};
+			name = Debug;
+		};
+		E5A100000000000000000092 /* Coverage */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E5A100000000000000000002 /* ConfigLinux.xcconfig */;
+			buildSettings = {
+				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited) BUILDING_SPARKLE=1";
+				PRODUCT_NAME = Sparkle;
+			};
+			name = Coverage;
+		};
+		E5A100000000000000000093 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E5A100000000000000000002 /* ConfigLinux.xcconfig */;
+			buildSettings = {
+				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited) BUILDING_SPARKLE=1";
+				PRODUCT_NAME = Sparkle;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -4701,6 +5124,26 @@
 				EA1E287A22B666EB004AA304 /* Debug */,
 				EA1E287B22B666EB004AA304 /* Coverage */,
 				EA1E287C22B666EB004AA304 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E5A10000000000000000003C /* Build configuration list for PBXNativeTarget "Autoupdate Linux" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E5A100000000000000000039 /* Debug */,
+				E5A10000000000000000003A /* Coverage */,
+				E5A10000000000000000003B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E5A100000000000000000094 /* Build configuration list for PBXNativeTarget "Sparkle Linux" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E5A100000000000000000091 /* Debug */,
+				E5A100000000000000000092 /* Coverage */,
+				E5A100000000000000000093 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

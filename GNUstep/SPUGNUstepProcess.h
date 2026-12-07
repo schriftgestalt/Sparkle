@@ -23,4 +23,9 @@ NSString * _Nullable SPUExecutablePathOfProcess(pid_t processIdentifier);
 // or 0 (with errno set).
 pid_t SPULaunchDetachedProcess(NSString *path, NSArray<NSString *> *arguments, NSDictionary<NSString *, NSString *> *environment);
 
+// Has the main run loop perform the blocks of GCD's main queue, which Sparkle
+// uses throughout, unless GNUstep's base library already does (it does when it
+// is built with libdispatch). Call it on the main thread; more calls do nothing.
+void SPUServiceMainQueueFromRunLoop(void);
+
 NS_ASSUME_NONNULL_END

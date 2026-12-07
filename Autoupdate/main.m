@@ -1,5 +1,8 @@
 #import <Foundation/Foundation.h>
 #import "AppInstaller.h"
+#ifdef GNUSTEP
+#import "SPUGNUstepProcess.h"
+#endif
 
 
 #include "AppKitPrevention.h"
@@ -36,6 +39,9 @@ int main(int __unused argc, const char __unused *argv[])
         });
         dispatch_resume(sigtermSource);
         
+#ifdef GNUSTEP
+        SPUServiceMainQueueFromRunLoop();
+#endif
         [[NSRunLoop currentRunLoop] run];
     }
 

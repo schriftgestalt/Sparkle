@@ -4,6 +4,7 @@
 //
 
 #import "SPUGNUstepProcess.h"
+#include <sys/eventfd.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <signal.h>
@@ -124,4 +125,43 @@ pid_t SPULaunchDetachedProcess(NSString *path, NSArray<NSString *> *arguments, N
         }
     });
     return processIdentifier;
+}
+
+#if !GS_USE_LIBDISPATCH_RUNLOOP
+// libdispatch's hooks for a run loop that services its main queue: a file
+// descriptor that becomes readable when blocks are queued, and the function that
+// performs them. CoreFoundation and libs-base built with libdispatch use them.
+extern uintptr_t _dispatch_get_main_queue_handle_4CF(void);
+extern void _dispatch_main_queue_callback_4CF(void *message);
+
+@interface SPUMainQueueWatcher : NSObject <RunLoopEvents>
+@end
+
+@implementation SPUMainQueueWatcher
+
+- (void)receivedEvent:(void *)data type:(RunLoopEventType)__unused type extra:(void *)__unused extra forMode:(NSString *)__unused mode
+{
+    uint64_t count;
+    (void)eventfd_read((int)(intptr_t)data, &count);
+    _dispatch_main_queue_callback_4CF(NULL);
+}
+
+@end
+#endif
+
+void SPUServiceMainQueueFromRunLoop(void)
+{
+#if !GS_USE_LIBDISPATCH_RUNLOOP
+    static SPUMainQueueWatcher *watcher;
+    if (watcher != nil) {
+        return;
+    }
+    watcher = [[SPUMainQueueWatcher alloc] init];
+    void *handle = (void *)_dispatch_get_main_queue_handle_4CF();
+    // The modes an application and Distributed Objects run the main run loop in.
+    NSArray<NSString *> *modes = @[NSDefaultRunLoopMode, NSConnectionReplyMode, @"NSModalPanelRunLoopMode", @"NSEventTrackingRunLoopMode"];
+    for (NSString *mode in modes) {
+        [[NSRunLoop mainRunLoop] addEvent:handle type:ET_RDESC watcher:watcher forMode:mode];
+    }
+#endif
 }

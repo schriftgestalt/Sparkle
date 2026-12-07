@@ -34,6 +34,9 @@
 #import "SUSignatures.h"
 #import "SPUUserAgent+Private.h"
 #import "SPUGentleUserDriverReminders.h"
+#ifdef GNUSTEP
+#import "SPUGNUstepProcess.h"
+#endif
 
 
 #include "AppKitPrevention.h"
@@ -91,6 +94,9 @@ NSString *const SUUpdaterAppcastNotificationKey = @"SUUpdaterAppCastNotification
     self = [super init];
     
     if (self != nil) {
+#ifdef GNUSTEP
+        SPUServiceMainQueueFromRunLoop();
+#endif
         // Use explicit class to use the correct bundle even when subclassed
         _sparkleBundle = [NSBundle bundleForClass:[SPUUpdater class]];
         

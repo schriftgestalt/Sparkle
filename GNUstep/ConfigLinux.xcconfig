@@ -1,0 +1,29 @@
+//
+//  ConfigLinux.xcconfig
+//  Sparkle
+//
+//  Settings of Sparkle's GNUstep targets (Sparkle Linux, Autoupdate Linux), on
+//  top of the project's (ConfigCommon.xcconfig). ProjectCenter builds them.
+//
+
+SDKROOT = gnustep
+SUPPORTED_PLATFORMS = gnustep
+GCC_PREFIX_HEADER = GNUstep/SPUGNUstepPrefix.h
+// GNUstep's headers aren't system headers here: -Weverything and -Werror=undef
+// would stop at them.
+WARNING_CFLAGS = -Wall
+HEADER_SEARCH_PATHS = GNUstep Sparkle Autoupdate InstallerLauncher InstallerConnection InstallerStatus Downloader Sparkle/InstallerProgress Vendor/ed25519-sparkle/src
+
+// No XPC services: Sparkle runs in the application, Autoupdate beside it.
+SPARKLE_EMBED_INSTALLER_LAUNCHER_XPC_SERVICE = 0
+SPARKLE_EMBED_DOWNLOADER_XPC_SERVICE = 0
+SPARKLE_EMBED_INSTALLER_STATUS_XPC_SERVICE = 0
+SPARKLE_EMBED_INSTALLER_CONNECTION_XPC_SERVICE = 0
+
+// Updates are archives signed with EdDSA, installed with the standard UI.
+SPARKLE_BUILD_LEGACY_SUUPDATER = 0
+SPARKLE_BUILD_LEGACY_DSA_SUPPORT = 0
+GENERATE_APPCAST_BUILD_LEGACY_DSA_SUPPORT = 0
+SPARKLE_BUILD_LEGACY_DELTA_SUPPORT = 0
+SPARKLE_BUILD_BZIP2_DELTA_SUPPORT = 0
+SPARKLE_BUILD_PACKAGE_SUPPORT = 0

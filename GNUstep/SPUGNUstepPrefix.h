@@ -32,49 +32,8 @@
 #undef SPU_OBJC_DIRECT_MEMBERS
 #define SPU_OBJC_DIRECT_MEMBERS
 
-// Annotations for Swift and availability, which mean nothing here.
-#ifndef NS_SWIFT_SENDABLE
-#define NS_SWIFT_SENDABLE
-#endif
-#ifndef NS_SWIFT_UI_ACTOR
-#define NS_SWIFT_UI_ACTOR
-#endif
-#ifndef NS_SWIFT_NONISOLATED
-#define NS_SWIFT_NONISOLATED
-#endif
-#ifndef NS_SWIFT_ASYNC
-#define NS_SWIFT_ASYNC(index)
-#endif
-#ifndef NS_SWIFT_NAME
-#define NS_SWIFT_NAME(name)
-#endif
-#ifndef NS_REFINED_FOR_SWIFT
-#define NS_REFINED_FOR_SWIFT
-#endif
-#ifndef NS_SWIFT_UNAVAILABLE
-#define NS_SWIFT_UNAVAILABLE(message)
-#endif
-#ifndef __deprecated_msg
-#define __deprecated_msg(message) __attribute__((deprecated(message)))
-#endif
-#ifndef __deprecated
-#define __deprecated __attribute__((deprecated))
-#endif
-#ifndef API_AVAILABLE
-#define API_AVAILABLE(...)
-#endif
-#ifndef API_UNAVAILABLE
-#define API_UNAVAILABLE(...)
-#endif
-#ifndef API_DEPRECATED
-#define API_DEPRECATED(...)
-#endif
-#ifndef API_DEPRECATED_WITH_REPLACEMENT
-#define API_DEPRECATED_WITH_REPLACEMENT(...)
-#endif
-#ifndef NS_AVAILABLE_MAC
-#define NS_AVAILABLE_MAC(version)
-#endif
+// Annotations for Swift and availability (for the public headers, in SUExport.h).
+#include "SUExport.h"
 
 // libdispatch takes Apple's qualities of service without naming them on Linux.
 #ifndef QOS_CLASS_USER_INTERACTIVE
@@ -93,6 +52,15 @@
 #define NSXPCListener SPUXPCListener
 #define NSXPCInterface SPUXPCInterface
 #define NSXPCListenerDelegate SPUXPCListenerDelegate
+
+// gnustep-corebase's constant strings aren't Objective-C objects here (a message
+// to one crashes): the Info.plist keys as literals, without linking corebase.
+#undef kCFBundleNameKey
+#define kCFBundleNameKey ((__bridge CFStringRef)@"CFBundleName")
+#undef kCFBundleVersionKey
+#define kCFBundleVersionKey ((__bridge CFStringRef)@"CFBundleVersion")
+#undef kCFBundleIdentifierKey
+#define kCFBundleIdentifierKey ((__bridge CFStringRef)@"CFBundleIdentifier")
 
 // Key types that Apple's Foundation names and GNUstep's doesn't.
 typedef NSString *NSFileAttributeKey;

@@ -13,7 +13,12 @@
     #import "SUConstants.h"
 
     // This should only be used from inside the framework (not helper tools)
+#ifdef GNUSTEP
+    // Sparkle is linked into the application, which has its resources.
+    #define SUSparkleBundle() ((NSBundle * _Nonnull)([NSBundle bundleForClass:NSClassFromString(@"SPUUpdater")]))
+#else
     #define SUSparkleBundle() ((NSBundle * _Nonnull)([NSBundle bundleWithIdentifier:SUBundleIdentifier]))
+#endif
 
     #define SPARKLE_TABLE @"Sparkle"
 

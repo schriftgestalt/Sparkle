@@ -272,7 +272,16 @@ static bool SPUValidateStatusCodeAndFailIfInvalid(NSURLResponse * _Nullable resp
             
             [_delegate downloaderDidFailWithError:error];
         } else {
+#ifdef GNUSTEP
+            // GNUstep's suggestedFilename drops the extension, which tells
+            // Autoupdate how to extract the archive: the URL's last component.
+            NSString *name = _sessionTask.response.URL.lastPathComponent;
+            if (name.length == 0) {
+                name = _sessionTask.response.suggestedFilename;
+            }
+#else
             NSString *name = _sessionTask.response.suggestedFilename;
+#endif
             if (!name) {
                 name = location.lastPathComponent; // This likely contains nothing useful to identify the file (e.g. CFNetworkDownload_87LVIz.tmp)
             }
