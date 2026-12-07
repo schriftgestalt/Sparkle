@@ -16,6 +16,9 @@
 #import "SUHost.h"
 
 #import <AppKit/AppKit.h>
+#ifdef GNUSTEP
+#import <GNUstepBase/GSMime.h>
+#endif
 
 @interface SUTextViewReleaseNotesView () <NSTextViewDelegate>
 @end
@@ -35,6 +38,9 @@
     
     int _fontPointSize;
     BOOL _prefersMarkdown;
+#ifdef GNUSTEP
+    BOOL _showsHTML;
+#endif
 }
 
 - (instancetype)initWithFontPointSize:(int)fontPointSize appcastItem:(SUAppcastItem *)appcastItem host:(SUHost *)host delegate:(id<SPUStandardUserDriverDelegate>)delegate prefersMarkdown:(BOOL)prefersMarkdown customAllowedURLSchemes:(NSArray<NSString *> *)customAllowedURLSchemes
@@ -55,6 +61,9 @@
         // So even though macOS 12 supports TextKit 2 we do not use it there.
         // My development machines are currently on macOS 26 so I know TextKit 2 works well there.
         // macOS 13 - 15 requires more testing if we care to make the switch there.
+#ifdef GNUSTEP
+        _textView = [[NSTextView alloc] initWithFrame:NSZeroRect];
+#else
         if (@available(macOS 26, *)) {
             // Create NSTextView using TextKit 2
             // https://developer.apple.com/documentation/appkit/nstextview/1449347-initwithframe
@@ -78,6 +87,7 @@
         } else {
             _textView = [[NSTextView alloc] initWithFrame:NSZeroRect];
         }
+#endif
         
         _textView.delegate = self;
         _scrollView.documentView = _textView;
@@ -97,6 +107,7 @@
     return _scrollView;
 }
 
+#ifndef GNUSTEP
 static void processMarkdownFragmentAttributedString(NSAttributedString *fragmentAttributedString, NSMutableAttributedString *outputAttributedSubString, NSMutableParagraphStyle *paragraphStyle, BOOL canProcessListItem, NSMutableSet<NSNumber *> *previousVisitedListItemIntents, NSPresentationIntent *intent, NSFont *inputParagraphFont, NSFont *monospacedParagraphFont, NSAttributedString *tabAttributedString, NSAttributedString *newlineAttributedString, NSAttributedString *listBulletAttributedString) API_AVAILABLE(macos(12.0))
 {
     // Pre-pass processing of intent
@@ -324,6 +335,67 @@ static NSAttributedString *formatMarkdownAttributedString(NSAttributedString *or
     return outputAttributedString;
 }
 
+#endif // GNUSTEP
+
+#ifdef GNUSTEP
+- (instancetype)initWithFontPointSize:(int)fontPointSize appcastItem:(SUAppcastItem *)appcastItem host:(SUHost *)host delegate:(id<SPUStandardUserDriverDelegate>)delegate showsHTML:(BOOL)showsHTML customAllowedURLSchemes:(NSArray<NSString *> *)customAllowedURLSchemes
+{
+    self = [self initWithFontPointSize:fontPointSize appcastItem:appcastItem host:host delegate:delegate prefersMarkdown:NO customAllowedURLSchemes:customAllowedURLSchemes];
+    if (self != nil) {
+        _showsHTML = showsHTML;
+    }
+    return self;
+}
+
+// GNUstep has no web view. HTML release notes are shown as text: as
+// NSAttributedString reads them, or else with their tags taken out.
+static NSString *SUPlainTextFromHTML(NSString *html)
+{
+    NSMutableString *text = [NSMutableString string];
+    NSScanner *scanner = [NSScanner scannerWithString:html];
+    scanner.charactersToBeSkipped = nil;
+    BOOL skipping = NO;
+    while (!scanner.isAtEnd) {
+        NSString *chunk = nil;
+        if ([scanner scanUpToString:@"<" intoString:&chunk] && !skipping) {
+            [text appendString:chunk];
+        }
+        if (scanner.isAtEnd) {
+            break;
+        }
+        NSString *tag = nil;
+        scanner.scanLocation += 1;
+        [scanner scanUpToString:@">" intoString:&tag];
+        if (!scanner.isAtEnd) {
+            scanner.scanLocation += 1;
+        }
+        NSString *name = [[[tag componentsSeparatedByCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet] firstObject] lowercaseString];
+        if ([name isEqualToString:@"script"] || [name isEqualToString:@"style"] || [name isEqualToString:@"head"]) {
+            skipping = YES;
+        } else if ([name isEqualToString:@"/script"] || [name isEqualToString:@"/style"] || [name isEqualToString:@"/head"]) {
+            skipping = NO;
+        } else if ([name isEqualToString:@"li"]) {
+            [text appendString:@"\n\u2022 "];
+        } else if ([name isEqualToString:@"br"] || [name isEqualToString:@"br/"] || [name isEqualToString:@"/p"] || [name hasPrefix:@"/h"] || [name isEqualToString:@"/ul"] || [name isEqualToString:@"/ol"] || [name isEqualToString:@"/div"]) {
+            [text appendString:@"\n"];
+        }
+    }
+    NSDictionary<NSString *, NSString *> *entities = @{@"&nbsp;": @" ", @"&lt;": @"<", @"&gt;": @">", @"&quot;": @"\"", @"&#39;": @"'", @"&apos;": @"'", @"&amp;": @"&"};
+    for (NSString *entity in @[@"&nbsp;", @"&lt;", @"&gt;", @"&quot;", @"&#39;", @"&apos;", @"&amp;"]) {
+        [text replaceOccurrencesOfString:entity withString:entities[entity] options:0 range:NSMakeRange(0, text.length)];
+    }
+    // Collapse the source's own line breaks and indentation, keeping paragraphs.
+    NSMutableArray<NSString *> *lines = [NSMutableArray array];
+    for (NSString *line in [text componentsSeparatedByString:@"\n"]) {
+        NSString *trimmed = [line stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
+        if (trimmed.length > 0 || (lines.count > 0 && [lines.lastObject length] > 0)) {
+            [lines addObject:trimmed];
+        }
+    }
+    return [[lines componentsJoinedByString:@"\n"] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+}
+#endif
+
 - (void)_loadAttributedString:(NSAttributedString * _Nullable)attributedString completionHandler:(void (^)(NSError * _Nullable))completionHandler SPU_OBJC_DIRECT
 {
     if (attributedString == nil) {
@@ -363,11 +435,31 @@ static NSAttributedString *formatMarkdownAttributedString(NSAttributedString *or
     [_textView setContinuousSpellCheckingEnabled:NO];
     _textView.usesFontPanel = NO;
     _textView.editable = NO;
+#ifndef GNUSTEP
     _textView.usesAdaptiveColorMappingForDarkAppearance = YES;
+#endif
     
     [_scrollView setHasVerticalScroller:YES];
     [_scrollView setHasHorizontalScroller:NO];
     
+#ifdef GNUSTEP
+    if (_showsHTML) {
+        NSData *htmlData = [contents dataUsingEncoding:NSUTF8StringEncoding];
+        NSDictionary *documentAttributes = nil;
+        NSAttributedString *htmlString = nil;
+        @try {
+            htmlString = [[NSAttributedString alloc] initWithHTML:htmlData baseURL:baseURL documentAttributes:&documentAttributes];
+        } @catch (NSException *exception) {
+            htmlString = nil;
+        }
+        if (htmlString.length == 0) {
+            htmlString = [[NSAttributedString alloc] initWithString:SUPlainTextFromHTML(contents) attributes:@{ NSFontAttributeName : [NSFont systemFontOfSize:(CGFloat)_fontPointSize] }];
+        }
+        [self _loadAttributedString:htmlString completionHandler:completionHandler];
+        return;
+    }
+    // Markdown needs macOS 12's parser; it is shown as it is.
+#else
     if (_prefersMarkdown) {
         dispatch_queue_attr_t queuePriority = dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_USER_INITIATED, 0);
         
@@ -396,6 +488,7 @@ static NSAttributedString *formatMarkdownAttributedString(NSAttributedString *or
         
         return;
     }
+#endif
     
     NSAttributedString *attributedString = [[NSAttributedString alloc] initWithString:contents attributes:@{ NSFontAttributeName : [NSFont systemFontOfSize:(CGFloat)_fontPointSize] }];
     
@@ -409,6 +502,12 @@ static NSAttributedString *formatMarkdownAttributedString(NSAttributedString *or
 
 - (void)loadData:(NSData *)data MIMEType:(NSString *)MIMEType textEncodingName:(NSString *)textEncodingName baseURL:(NSURL *)baseURL completionHandler:(void (^)(NSError * _Nullable))completionHandler
 {
+#ifdef GNUSTEP
+    NSStringEncoding encoding = (textEncodingName != nil) ? [GSMimeDocument encodingFromCharset:textEncodingName] : NSUTF8StringEncoding;
+    if (encoding == 0) {
+        encoding = NSUTF8StringEncoding;
+    }
+#else
     CFStringEncoding cfEncoding = CFStringConvertIANACharSetNameToEncoding((CFStringRef)textEncodingName);
 
     NSStringEncoding encoding;
@@ -417,6 +516,7 @@ static NSAttributedString *formatMarkdownAttributedString(NSAttributedString *or
     } else {
         encoding = NSUTF8StringEncoding;
     }
+#endif
     
     NSString *contents = [[NSString alloc] initWithData:data encoding:encoding];
     

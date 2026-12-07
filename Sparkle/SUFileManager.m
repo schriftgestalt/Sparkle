@@ -13,13 +13,25 @@
 #include <sys/errno.h>
 #include <sys/time.h>
 #include <sys/stat.h>
+#ifdef GNUSTEP
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#ifndef RENAME_EXCHANGE
+#define RENAME_EXCHANGE (1 << 1)
+#endif
+// Linux's renamex_np(…, RENAME_SWAP); glibc declares it only with _GNU_SOURCE.
+extern int renameat2(int olddirfd, const char *oldpath, int newdirfd, const char *newpath, unsigned int flags);
+#endif
 
 
 #include "AppKitPrevention.h"
 
+#ifndef GNUSTEP
 extern int renamex_np(const char *, const char *, unsigned int) __attribute__((weak_import));
 
 static char SUAppleQuarantineIdentifier[] = "com.apple.quarantine";
+#endif
 
 @implementation SUFileManager
 {
@@ -71,6 +83,7 @@ SPU_OBJC_DIRECT
     return YES;
 }
 
+#ifndef GNUSTEP
 // Wrapper around getxattr()
 - (ssize_t)_getXAttr:(const char *)name fromFile:(NSString *)file options:(int)options SPU_OBJC_DIRECT
 {
@@ -94,6 +107,7 @@ SPU_OBJC_DIRECT
 
     return removexattr(path, attr, options);
 }
+#endif
 
 // Removes the directory tree rooted at |root| from the file quarantine.
 // The quarantine was introduced on macOS 10.5 and is described at:
@@ -119,6 +133,12 @@ SPU_OBJC_DIRECT
 // when the key isn't present, errors are spewed out to the console
 - (BOOL)releaseItemFromQuarantineAtRootURL:(NSURL *)rootURL error:(NSError *__autoreleasing *)error
 {
+#ifdef GNUSTEP
+    // There is no quarantine.
+    (void)rootURL;
+    (void)error;
+    return YES;
+#else
     static const int removeXAttrOptions = XATTR_NOFOLLOW;
     BOOL success = YES;
 
@@ -161,6 +181,7 @@ SPU_OBJC_DIRECT
         }
     }
     return success;
+#endif
 }
 
 - (BOOL)copyItemAtURL:(NSURL *)sourceURL toURL:(NSURL *)destinationURL error:(NSError * __autoreleasing *)error
@@ -170,8 +191,19 @@ SPU_OBJC_DIRECT
 
 - (BOOL)_getVolumeID:(out id _Nullable __autoreleasing * _Nonnull)outVolumeIdentifier ofItemAtURL:(NSURL *)url SPU_OBJC_DIRECT
 {
+#ifdef GNUSTEP
+    // The device of the file system it is on.
+    struct stat info;
+    const char *path = url.path.fileSystemRepresentation;
+    if (path == NULL || lstat(path, &info) != 0) {
+        return NO;
+    }
+    *outVolumeIdentifier = @((unsigned long long)info.st_dev);
+    return YES;
+#else
     NSError *error = nil;
     return [url getResourceValue:outVolumeIdentifier forKey:NSURLVolumeIdentifierKey error:&error];
+#endif
 }
 
 - (BOOL)itemAtURL:(NSURL *)url1 isOnSameVolumeItemAsURL:(NSURL *)url2
@@ -243,7 +275,11 @@ SPU_OBJC_DIRECT
         return NO;
     }
     
+#ifdef GNUSTEP
+    int status = renameat2(AT_FDCWD, newPath, AT_FDCWD, originalPath, RENAME_EXCHANGE);
+#else
     int status = renamex_np(newPath, originalPath, RENAME_SWAP);
+#endif
     if (status != 0) {
         if (error != NULL) {
             *error = [NSError errorWithDomain:NSPOSIXErrorDomain code:errno userInfo:@{ NSLocalizedDescriptionKey: [NSString stringWithFormat:@"Failed to replace %@ with %@.", originalItemURL.lastPathComponent, newItemURL.lastPathComponent] }];
@@ -264,6 +300,10 @@ SPU_OBJC_DIRECT
         return NO;
     }
 
+#ifdef GNUSTEP
+    // Linux can't open a symbolic link itself; lchown doesn't follow one either.
+    BOOL success = (lchown(path, ownerID, groupID) == 0);
+#else
     int fileDescriptor = open(path, O_RDONLY | O_SYMLINK);
     if (fileDescriptor == -1) {
         if (error != NULL) {
@@ -275,6 +315,7 @@ SPU_OBJC_DIRECT
     // We use fchown instead of chown because the latter can follow symbolic links
     BOOL success = (fchown(fileDescriptor, ownerID, groupID) == 0);
     close(fileDescriptor);
+#endif
     
     if (!success) {
         if (error != NULL) {
@@ -396,6 +437,18 @@ SPU_OBJC_DIRECT
         return NO;
     }
 
+#ifdef GNUSTEP
+    // Linux can't open a symbolic link itself: utimensat() changes the times
+    // of the link, not of what it points to, and keeps the modification time.
+    const struct timespec times[] = {{.tv_sec = accessTime.tv_sec, .tv_nsec = (long)accessTime.tv_usec * 1000}, {.tv_sec = 0, .tv_nsec = UTIME_OMIT}};
+    if (utimensat(AT_FDCWD, path, times, AT_SYMLINK_NOFOLLOW) != 0) {
+        if (error != NULL) {
+            *error = [NSError errorWithDomain:NSPOSIXErrorDomain code:errno userInfo:@{ NSLocalizedDescriptionKey: [NSString stringWithFormat:@"Failed to update modification & access time for %@", targetURL.path.lastPathComponent] }];
+        }
+        return NO;
+    }
+    return YES;
+#else
     int fileDescriptor = open(path, O_RDONLY | O_SYMLINK);
     if (fileDescriptor == -1) {
         if (error != NULL) {
@@ -432,6 +485,7 @@ SPU_OBJC_DIRECT
     }
     
     return YES;
+#endif
 }
 
 - (BOOL)updateAccessTimeOfItemAtRootURL:(NSURL *)targetURL error:(NSError * __autoreleasing *)error
@@ -503,6 +557,10 @@ SPU_OBJC_DIRECT
         return NO;
     }
 
+#ifdef GNUSTEP
+    // The current time, without following a symbolic link.
+    BOOL updatedTime = (utimensat(AT_FDCWD, path, NULL, AT_SYMLINK_NOFOLLOW) == 0);
+#else
     int fileDescriptor = open(path, O_RDONLY | O_SYMLINK);
     if (fileDescriptor == -1) {
         if (error != NULL) {
@@ -514,6 +572,7 @@ SPU_OBJC_DIRECT
     // Using futimes() because utimes() follows symbolic links
     BOOL updatedTime = (futimes(fileDescriptor, NULL) == 0);
     close(fileDescriptor);
+#endif
     
     if (!updatedTime) {
         if (error != NULL) {
@@ -557,7 +616,28 @@ SPU_OBJC_DIRECT
 
 - (NSURL *)makeTemporaryDirectoryAppropriateForDirectoryURL:(NSURL *)directoryURL error:(NSError * __autoreleasing *)error
 {
+#ifdef GNUSTEP
+    // GNUstep has no item replacement directories. Like them, it is on the
+    // file system of the directory, so that items can be moved from it with
+    // rename(): in the temporary folder if that is on the same one, otherwise
+    // in the directory itself, as a hidden folder.
+    NSURL *temporaryURL = [NSURL fileURLWithPath:NSTemporaryDirectory()];
+    NSURL *parentURL = [self itemAtURL:temporaryURL isOnSameVolumeItemAsURL:directoryURL] ? temporaryURL : directoryURL;
+    NSString *template = [parentURL.path stringByAppendingPathComponent:@".Sparkle-XXXXXX"];
+    char *path = strdup(template.fileSystemRepresentation);
+    if (path == NULL || mkdtemp(path) == NULL) {
+        if (error != NULL) {
+            *error = [NSError errorWithDomain:NSPOSIXErrorDomain code:errno userInfo:@{ NSLocalizedDescriptionKey: [NSString stringWithFormat:@"Failed to create a temporary directory in %@.", parentURL.path] }];
+        }
+        free(path);
+        return nil;
+    }
+    NSURL *result = [NSURL fileURLWithPath:[_fileManager stringWithFileSystemRepresentation:path length:strlen(path)] isDirectory:YES];
+    free(path);
+    return result;
+#else
     return [_fileManager URLForDirectory:NSItemReplacementDirectory inDomain:NSUserDomainMask appropriateForURL:directoryURL create:YES error:error];
+#endif
 }
 
 - (BOOL)removeItemAtURL:(NSURL *)url error:(NSError * __autoreleasing *)error

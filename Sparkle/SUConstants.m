@@ -14,6 +14,7 @@
 NSString *const SUBundleIdentifier = @SPARKLE_BUNDLE_IDENTIFIER;
 
 NSString *const SUAppcastAttributeValueMacOS = @"macos";
+NSString *const SUAppcastAttributeValueLinux = @"linux";
 
 NSString *const SUUpdateAutomaticCheckSettingChangedNotification = @"SUUpdateAutomaticCheckSettingChanged";
 NSString *const SUUpdateSettingsNeedsSynchronizationNotification = @"SUUpdateSettingsNeedsSynchronization";

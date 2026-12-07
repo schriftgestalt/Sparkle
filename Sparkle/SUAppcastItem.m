@@ -361,6 +361,10 @@ static NSString *SUAppcastItemSigningValidationStatusKey = @"SUAppcastItemSignin
 
 - (BOOL)isMacOsUpdate
 {
+#ifdef GNUSTEP
+    // Here: whether the update is for this system, Linux.
+    return [_osString isEqualToString:SUAppcastAttributeValueLinux];
+#endif
     return _osString == nil || [_osString isEqualToString:SUAppcastAttributeValueMacOS];
 }
 

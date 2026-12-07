@@ -12,11 +12,17 @@
 #import "SUHost.h"
 #import "SUApplicationInfo.h"
 #import "SULocalizations.h"
+#ifndef GNUSTEP
 #import "SUTouchBarButtonGroup.h"
+#endif
 
 static NSString *const SUStatusControllerTouchBarIdentifier = @"" SPARKLE_BUNDLE_IDENTIFIER ".SUStatusController";
 
+#ifdef GNUSTEP
+@interface SUStatusController ()
+#else
 @interface SUStatusController () <NSTouchBarDelegate>
+#endif
 
 // These properties are used for bindings
 @property (nonatomic, copy) NSString *title;
@@ -87,19 +93,25 @@ static NSString *const SUStatusControllerTouchBarIdentifier = @"" SPARKLE_BUNDLE
         [window center];
     }
     
+#ifndef GNUSTEP // the window has its style from the nib
     if (_minimizable) {
         window.styleMask = (NSWindowStyleMask)(window.styleMask | NSWindowStyleMaskMiniaturizable);
     }
     if (_closable) {
         window.styleMask = (NSWindowStyleMask)(window.styleMask | NSWindowStyleMaskClosable);
     }
+#endif
     [_progressBar setUsesThreadedAnimation:YES];
 
+#ifdef GNUSTEP
+    [_titleTextField setFont:[NSFont boldSystemFontOfSize:0]];
+#else
     if (@available(macOS 11, *)) {
         [_titleTextField setFont:[NSFont monospacedDigitSystemFontOfSize:0 weight:NSFontWeightSemibold]];
     } else {
         [_statusTextField setFont:[NSFont monospacedDigitSystemFontOfSize:0 weight:NSFontWeightRegular]];
     }
+#endif
 
     if (@available(macOS 26, *)) {
         _actionButton.controlSize = NSControlSizeLarge;
@@ -124,7 +136,9 @@ static NSString *const SUStatusControllerTouchBarIdentifier = @"" SPARKLE_BUNDLE
 - (void)setButtonTitle:(NSString *)aButtonTitle target:(id)target action:(SEL)action isDefault:(BOOL)isDefault accessibilityIdentifier:(NSString *)accessibilityIdentifier
 {
     self.buttonTitle = aButtonTitle;
+#ifndef GNUSTEP
     _actionButton.accessibilityIdentifier = [accessibilityIdentifier copy];
+#endif
 
     [self window];
     [_actionButton sizeToFit];
@@ -177,6 +191,7 @@ static NSString *const SUStatusControllerTouchBarIdentifier = @"" SPARKLE_BUNDLE
 }
 
 
+#ifndef GNUSTEP
 - (NSTouchBar *)makeTouchBar
 {
     NSTouchBar *touchBar = [[NSTouchBar alloc] init];
@@ -199,6 +214,8 @@ static NSString *const SUStatusControllerTouchBarIdentifier = @"" SPARKLE_BUNDLE
     }
     return nil;
 }
+
+#endif // GNUSTEP
 
 @end
 

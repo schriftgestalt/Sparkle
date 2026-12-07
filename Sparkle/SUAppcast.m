@@ -80,7 +80,7 @@
         return nil;
     }
 
-    NSXMLNodeOptions options = NSXMLNodeLoadExternalEntitiesNever; // Prevent inclusion from file://
+    NSUInteger options = NSXMLNodeLoadExternalEntitiesNever; // Prevent inclusion from file://
     NSXMLDocument *document = [[NSXMLDocument alloc] initWithData:appcastData options:options error:errorp];
     if (nil == document) {
         return nil;
@@ -239,6 +239,27 @@
         return [nodes objectAtIndex:0];
     else if ([nodes count] == 0)
         return nil;
+
+    // An item can have an enclosure for each operating system (sparkle:os): the one for this one.
+    if ([name isEqualToString:SURSSElementEnclosure]) {
+        NSMutableArray<NSXMLElement *> *enclosuresForThisSystem = [NSMutableArray array];
+        for (NSXMLElement *node in nodes) {
+            NSString *os = [[node attributeForName:SUAppcastAttributeOsType] stringValue];
+#ifdef GNUSTEP
+            BOOL forThisSystem = [os isEqualToString:SUAppcastAttributeValueLinux];
+#else
+            BOOL forThisSystem = (os == nil || [os isEqualToString:SUAppcastAttributeValueMacOS]);
+#endif
+            if (forThisSystem) {
+                [enclosuresForThisSystem addObject:node];
+            }
+        }
+        if (enclosuresForThisSystem.count == 1) {
+            return enclosuresForThisSystem[0];
+        } else if (enclosuresForThisSystem.count > 1) {
+            nodes = enclosuresForThisSystem;
+        }
+    }
 
     // Now that we reached here, we are dealing with multiple nodes
     NSMutableArray<NSString *> *languages = [NSMutableArray array];

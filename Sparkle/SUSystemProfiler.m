@@ -10,7 +10,12 @@
 #import "SUSystemProfiler.h"
 #import "SUHost.h"
 #import "SUOperatingSystem.h"
+#ifdef GNUSTEP
+#include <sys/utsname.h>
+#include <unistd.h>
+#else
 #include <sys/sysctl.h>
+#endif
 #import "SPUUpdaterDelegate.h"
 #import "SULocalizations.h"
 
@@ -50,6 +55,25 @@ NSString *const SUSystemProfilerPreferredLanguageKey = @"lang";
         [profileArray addObject:[NSDictionary dictionaryWithObjects:@[SUSystemProfilerOperatingSystemVersionKey, SULocalizedStringFromTableInBundle(@"OS Version", SPARKLE_TABLE, sparkleBundle, nil), currentSystemVersion, currentSystemVersion] forKeys:profileDictKeys]];
     }
 
+#ifdef GNUSTEP
+    // Linux has no sysctl for these: the machine, CPUs and memory as the C library has them.
+    (void)error;
+    (void)value;
+    (void)length;
+    struct utsname systemName;
+    if (uname(&systemName) == 0) {
+        NSString *machine = @(systemName.machine);
+        BOOL is64bit = [machine hasSuffix:@"64"] || [machine isEqualToString:@"s390x"];
+        NSString *visibleCPUType = [machine hasPrefix:@"arm"] || [machine hasPrefix:@"aarch"] ? @"ARM" : ([machine hasPrefix:@"x86"] || [machine hasPrefix:@"i686"] ? @"Intel" : @"Other");
+        [profileArray addObject:[NSDictionary dictionaryWithObjects:@[SUSystemProfilerCPUTypeKey, SULocalizedStringFromTableInBundle(@"CPU Type", SPARKLE_TABLE, sparkleBundle, nil), machine, visibleCPUType] forKeys:profileDictKeys]];
+        [profileArray addObject:[NSDictionary dictionaryWithObjects:@[SUSystemProfilerCPU64bitKey, SULocalizedStringFromTableInBundle(@"CPU is 64-Bit?", SPARKLE_TABLE, sparkleBundle, nil), [NSString stringWithFormat:@"%d", is64bit], is64bit ? SULocalizedStringFromTableInBundle(@"Yes", SPARKLE_TABLE, sparkleBundle, nil) : SULocalizedStringFromTableInBundle(@"No", SPARKLE_TABLE, sparkleBundle, nil)] forKeys:profileDictKeys]];
+    }
+    long processorCount = sysconf(_SC_NPROCESSORS_ONLN);
+    if (processorCount > 0) {
+        NSString *stringValue = [NSString stringWithFormat:@"%ld", processorCount];
+        [profileArray addObject:[NSDictionary dictionaryWithObjects:@[SUSystemProfilerCPUCountKey, SULocalizedStringFromTableInBundle(@"Number of CPUs", SPARKLE_TABLE, sparkleBundle, nil), stringValue, stringValue] forKeys:profileDictKeys]];
+    }
+#else
     // CPU type (decoder info for values found here is in mach/machine.h)
     error = sysctlbyname("hw.cputype", &value, &length, NULL, 0);
     int cpuType = -1;
@@ -124,6 +148,7 @@ NSString *const SUSystemProfilerPreferredLanguageKey = @"lang";
         NSString *stringValue = [NSString stringWithFormat:@"%d", value];
         [profileArray addObject:[NSDictionary dictionaryWithObjects:@[SUSystemProfilerCPUCountKey, SULocalizedStringFromTableInBundle(@"Number of CPUs", SPARKLE_TABLE, sparkleBundle, nil), stringValue, stringValue] forKeys:profileDictKeys]];
     }
+#endif
 
     // User preferred language
     NSUserDefaults *defs = [NSUserDefaults standardUserDefaults];
@@ -144,6 +169,15 @@ NSString *const SUSystemProfilerPreferredLanguageKey = @"lang";
 
     // Number of displays?
 
+#ifdef GNUSTEP
+    long pageCount = sysconf(_SC_PHYS_PAGES);
+    long pageSize = sysconf(_SC_PAGESIZE);
+    if (pageCount > 0 && pageSize > 0) {
+        double megabytes = (double)pageCount * (double)pageSize / (1024. * 1024.);
+        NSString *stringValue = [NSString stringWithFormat:@"%lu", (unsigned long)megabytes];
+        [profileArray addObject:[NSDictionary dictionaryWithObjects:@[SUSystemProfilerMemoryKey, SULocalizedStringFromTableInBundle(@"Memory (MB)", SPARKLE_TABLE, sparkleBundle, nil), stringValue, stringValue] forKeys:profileDictKeys]];
+    }
+#else
     // CPU speed
     unsigned long hz;
     size_t hz_size = sizeof(unsigned long);
@@ -161,6 +195,7 @@ NSString *const SUSystemProfilerPreferredLanguageKey = @"lang";
         NSString *stringValue = [NSString stringWithFormat:@"%lu", (unsigned long)megabytes];
         [profileArray addObject:[NSDictionary dictionaryWithObjects:@[SUSystemProfilerMemoryKey, SULocalizedStringFromTableInBundle(@"Memory (MB)", SPARKLE_TABLE, sparkleBundle, nil), stringValue, stringValue] forKeys:profileDictKeys]];
     }
+#endif
 
     return [profileArray copy];
 }

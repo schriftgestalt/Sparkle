@@ -19,6 +19,7 @@
 extern NSString *const SUBundleIdentifier;
 
 extern NSString *const SUAppcastAttributeValueMacOS;
+extern NSString *const SUAppcastAttributeValueLinux;
 
 // -----------------------------------------------------------------------------
 //	Notifications:

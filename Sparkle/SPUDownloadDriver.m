@@ -132,7 +132,9 @@
             [request setValue:(NSString * _Nonnull)userAgent forHTTPHeaderField:@"User-Agent"];
         }
         
+#ifndef GNUSTEP
         request.networkServiceType = background ? NSURLNetworkServiceTypeBackground : NSURLNetworkServiceTypeDefault;
+#endif
 
         if (httpHeaders != nil) {
             for (NSString *key in httpHeaders) {

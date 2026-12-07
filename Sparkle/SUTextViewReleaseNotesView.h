@@ -22,6 +22,11 @@ SPU_OBJC_DIRECT_MEMBERS @interface SUTextViewReleaseNotesView : NSObject <SURele
 
 - (instancetype)initWithFontPointSize:(int)fontPointSize appcastItem:(SUAppcastItem *)appcastItem host:(SUHost *)host delegate:(id<SPUStandardUserDriverDelegate>)delegate prefersMarkdown:(BOOL)prefersMarkdown customAllowedURLSchemes:(NSArray<NSString *> *)customAllowedURLSchemes;
 
+#ifdef GNUSTEP
+// GNUstep has no web view: HTML release notes are shown as text here.
+- (instancetype)initWithFontPointSize:(int)fontPointSize appcastItem:(SUAppcastItem *)appcastItem host:(SUHost *)host delegate:(id<SPUStandardUserDriverDelegate>)delegate showsHTML:(BOOL)showsHTML customAllowedURLSchemes:(NSArray<NSString *> *)customAllowedURLSchemes;
+#endif
+
 @end
 
 NS_ASSUME_NONNULL_END

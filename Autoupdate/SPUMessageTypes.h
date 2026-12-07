@@ -46,4 +46,10 @@ NSString *SPUStatusInfoServiceNameForBundleIdentifier(NSString *bundleIdentifier
 // Used by progress agent tool to communicate to installer (Autoupdate)
 NSString *SPUProgressAgentServiceNameForBundleIdentifier(NSString *bundleIdentifier);
 
+#ifdef GNUSTEP
+// The environment variable with the process identifier of the application that
+// launched Autoupdate to update itself (GNUstep has no NSRunningApplication).
+#define SPUHostProcessIdentifierEnvironmentVariable @"SPARKLE_HOST_PROCESS_IDENTIFIER"
+#endif
+
 NS_ASSUME_NONNULL_END

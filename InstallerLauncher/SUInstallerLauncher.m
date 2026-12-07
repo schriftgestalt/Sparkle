@@ -14,8 +14,12 @@
 #import "SPULocalCacheDirectory.h"
 #import "SPUInstallationType.h"
 #import "SUHost.h"
+#ifdef GNUSTEP
+#import "SPUGNUstepProcess.h"
+#else
 #import <ServiceManagement/ServiceManagement.h>
 #import <SystemConfiguration/SystemConfiguration.h>
+#endif
 
 // We only fetch bundle icon for Installer Launcher XPC Service
 #if defined(BUILDING_SPARKLE_SOURCES_EXTERNALLY) && BUILDING_SPARKLE_SOURCES_EXTERNALLY
@@ -32,6 +36,7 @@
 
 @implementation SUInstallerLauncher
 
+#ifndef GNUSTEP
 - (BOOL)submitProgressToolAtPath:(NSString *)progressToolPath withHostBundle:(NSBundle *)hostBundle inSystemDomainForInstaller:(BOOL)inSystemDomainForInstaller SPU_OBJC_DIRECT
 {
     SUFileManager *fileManager = [[SUFileManager alloc] init];
@@ -306,6 +311,7 @@
     }
     return status;
 }
+#endif // GNUSTEP
 
 - (NSString *)pathForBundledTool:(NSString *)toolName extension:(NSString *)extension fromBundle:(NSBundle *)bundle SPU_OBJC_DIRECT
 {
@@ -487,6 +493,31 @@ static BOOL SPUUsesSystemDomainForBundlePath(NSString *path, BOOL rootUser
             return;
         }
         
+#ifdef GNUSTEP
+        // There is no launchd and no authorization: Autoupdate runs as this user,
+        // detached from the application so that it outlives it. It shows no
+        // progress of its own (there is no Updater.app here).
+        if (rootUser || inSystemDomain) {
+            SULog(SULogLevelError, @"Error: %@ can't be updated by this user. Install the update with the system's package manager instead.", hostBundlePath);
+            completionHandler(SUInstallerLauncherFailure, inSystemDomain);
+            return;
+        }
+        
+        NSMutableDictionary<NSString *, NSString *> *environment = [NSProcessInfo.processInfo.environment mutableCopy];
+        if ([hostBundle.bundlePath isEqualToString:NSBundle.mainBundle.bundlePath]) {
+            // Autoupdate waits for this process to end, and relaunches it.
+            environment[SPUHostProcessIdentifierEnvironmentVariable] = [NSString stringWithFormat:@"%d", (int)getpid()];
+        }
+        NSArray<NSString *> *arguments = @[installerPath, hostBundleIdentifier, NSHomeDirectory(), NSUserName()];
+        pid_t installerProcess = SPULaunchDetachedProcess(installerPath, arguments, environment);
+        if (installerProcess == 0) {
+            SULog(SULogLevelError, @"Error: Failed to launch %@: %s", installerPath, strerror(errno));
+            completionHandler(SUInstallerLauncherFailure, inSystemDomain);
+            return;
+        }
+        completionHandler(SUInstallerLauncherSuccess, inSystemDomain);
+#else
+        
         // We do however have to copy the progress tool app somewhere safe due to its external dependencies
         NSString *progressToolResourcePath = [self pathForBundledTool:@""SPARKLE_INSTALLER_PROGRESS_TOOL_NAME extension:@"app" fromBundle:ourBundle];
         
@@ -594,6 +625,7 @@ static BOOL SPUUsesSystemDomainForBundlePath(NSString *path, BOOL rootUser
         } else {
             completionHandler(submittedProgressTool ? SUInstallerLauncherSuccess : SUInstallerLauncherFailure, inSystemDomain);
         }
+#endif // GNUSTEP
     });
 }
 

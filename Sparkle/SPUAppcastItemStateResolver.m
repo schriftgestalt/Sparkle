@@ -17,7 +17,9 @@
 
 #import <TargetConditionals.h>
 #import <sys/types.h>
+#ifndef GNUSTEP
 #import <sys/sysctl.h>
+#endif
 
 #include "AppKitPrevention.h"
 
@@ -52,6 +54,11 @@
 
 - (BOOL)isMinimumOperatingSystemVersionOK:(NSString * _Nullable)minimumSystemVersion SPU_OBJC_DIRECT
 {
+#ifdef GNUSTEP
+    // sparkle:minimumSystemVersion is a version of macOS.
+    (void)minimumSystemVersion;
+    return YES;
+#endif
     BOOL minimumVersionOK = YES;
     if (minimumSystemVersion != nil && ![minimumSystemVersion isEqualToString:@""]) {
         minimumVersionOK = [_standardVersionComparator compareVersion:(NSString * _Nonnull)minimumSystemVersion toVersion:[SUOperatingSystem systemVersionString]] != NSOrderedDescending;
@@ -61,6 +68,11 @@
 
 - (BOOL)isMaximumOperatingSystemVersionOK:(NSString * _Nullable)maximumSystemVersion SPU_OBJC_DIRECT
 {
+#ifdef GNUSTEP
+    // sparkle:maximumSystemVersion is a version of macOS.
+    (void)maximumSystemVersion;
+    return YES;
+#endif
     BOOL maximumVersionOK = YES;
     if (maximumSystemVersion != nil && ![maximumSystemVersion isEqualToString:@""]) {
         maximumVersionOK = [_standardVersionComparator compareVersion:(NSString * _Nonnull)maximumSystemVersion toVersion:[SUOperatingSystem systemVersionString]] != NSOrderedAscending;
@@ -126,7 +138,7 @@
 
 - (BOOL)isArm64HardwareRequirementOK:(NSSet<NSString *> *)hardwareRequirements minimumSystemVersion:(NSString *_Nullable )minimumSystemVersion SPU_OBJC_DIRECT
 {
-#if TARGET_CPU_X86_64
+#if TARGET_CPU_X86_64 && !defined(GNUSTEP)
     // macOS 27+ will no longer support Intel Macs
     BOOL hasARM64Requirement;
     if (minimumSystemVersion.length > 0 && [_standardVersionComparator compareVersion:(NSString * _Nonnull)minimumSystemVersion toVersion:@"27.0"] != NSOrderedAscending) {

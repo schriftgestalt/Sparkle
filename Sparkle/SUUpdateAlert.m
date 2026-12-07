@@ -16,8 +16,10 @@
 
 #import "SUHost.h"
 #import "SUReleaseNotesView.h"
+#ifndef GNUSTEP
 #import "SUWKWebView.h"
 #import "SULegacyWebView.h"
+#endif
 #import "SUTextViewReleaseNotesView.h"
 
 #import "SUConstants.h"
@@ -27,7 +29,9 @@
 #import "SPUDownloadData.h"
 #import "SUApplicationInfo.h"
 #import "SPUUpdaterSettings.h"
+#ifndef GNUSTEP
 #import "SUTouchBarButtonGroup.h"
+#endif
 #import "SPUXPCServiceInfo.h"
 #import "SPUUserUpdateState.h"
 
@@ -43,7 +47,11 @@ typedef NS_ENUM(NSInteger, SUReleaseNotesFormat)
     SUReleaseNotesFormatMarkdown
 };
 
+#ifdef GNUSTEP
+@interface SUUpdateAlert ()
+#else
 @interface SUUpdateAlert () <NSTouchBarDelegate>
+#endif
 @end
 
 @implementation SUUpdateAlert
@@ -97,7 +105,7 @@ typedef NS_ENUM(NSInteger, SUReleaseNotesFormat)
 
 - (void)dealloc
 {
-    if (self.windowLoaded) {
+    if ([self isWindowLoaded]) {
         [_updaterSettings removeObserver:self forKeyPath:SUAllowsAutomaticUpdatesKeyPath];
     }
 }
@@ -122,7 +130,7 @@ typedef NS_ENUM(NSInteger, SUReleaseNotesFormat)
     [_releaseNotesView.view removeFromSuperview]; // Otherwise it gets sent Esc presses (why?!) and gets very confused.
     
     NSWindow *window = self.window;
-    BOOL wasKeyWindow = window.keyWindow;
+    BOOL wasKeyWindow = [window isKeyWindow];
     NSRect windowFrame = window.frame;
     
     [self close];
@@ -338,6 +346,10 @@ typedef NS_ENUM(NSInteger, SUReleaseNotesFormat)
             _releaseNotesView = [[SUTextViewReleaseNotesView alloc] initWithFontPointSize:defaultFontSize appcastItem:_updateItem host:_host delegate:delegate prefersMarkdown:YES customAllowedURLSchemes:customAllowedURLSchemes];
             break;
         case SUReleaseNotesFormatHTML:
+#ifdef GNUSTEP
+            _releaseNotesView = [[SUTextViewReleaseNotesView alloc] initWithFontPointSize:defaultFontSize appcastItem:_updateItem host:_host delegate:delegate showsHTML:YES customAllowedURLSchemes:customAllowedURLSchemes];
+            break;
+#else
         {
             NSURL *colorStyleURL = [[NSBundle bundleForClass:[self class]] URLForResource:@"ReleaseNotesColorStyle" withExtension:@"css"];
             
@@ -365,6 +377,7 @@ typedef NS_ENUM(NSInteger, SUReleaseNotesFormat)
             
             break;
         }
+#endif
     }
     
     assert(_releaseNotesSpinner != nil);
@@ -412,14 +425,18 @@ typedef NS_ENUM(NSInteger, SUReleaseNotesFormat)
         _releaseNotesBoxView.fillColor = NSColor.textBackgroundColor;
         
         // Needed so we don't clip the corners if the CSS uses a custom background
+#ifndef GNUSTEP
         _releaseNotesBoxView.contentView.wantsLayer = YES;
         _releaseNotesBoxView.contentView.layer.masksToBounds = YES;
         _releaseNotesBoxView.contentView.layer.cornerRadius = boxCornerRadius - boxBorderWidth;
+#endif
     }
     
     // Keep hidden window title for accessibility
     window.title = SULocalizedStringFromTableInBundle(@"Software Update", SPARKLE_TABLE, sparkleBundle, nil);
+#ifndef GNUSTEP
     window.titleVisibility = NSWindowTitleHidden;
+#endif
     
     _laterButton.title = SULocalizedStringFromTableInBundle(@"Remind Me Later", SPARKLE_TABLE, sparkleBundle, @"");
     _skipButton.title = SULocalizedStringFromTableInBundle(@"Skip This Version", SPARKLE_TABLE, sparkleBundle, @"");
@@ -437,7 +454,13 @@ typedef NS_ENUM(NSInteger, SUReleaseNotesFormat)
         window.frameAutosaveName = @"SUUpdateAlert2";
     } else {
         // Update alert should not be resizable when no release notes are available
+#ifdef GNUSTEP
+        [window setShowsResizeIndicator:NO];
+        [window setMinSize:window.frame.size];
+        [window setMaxSize:window.frame.size];
+#else
         window.styleMask = (NSWindowStyleMask)(window.styleMask & ~NSWindowStyleMaskResizable);
+#endif
     }
     _windowLoadedAndShowsReleaseNotes = showReleaseNotes;
 
@@ -557,6 +580,7 @@ typedef NS_ENUM(NSInteger, SUReleaseNotesFormat)
     return finalString;
 }
 
+#ifndef GNUSTEP
 - (NSTouchBar *)makeTouchBar
 {
     NSTouchBar *touchBar = [[NSTouchBar alloc] init];
@@ -575,6 +599,8 @@ typedef NS_ENUM(NSInteger, SUReleaseNotesFormat)
     }
     return nil;
 }
+
+#endif // GNUSTEP
 
 @end
 

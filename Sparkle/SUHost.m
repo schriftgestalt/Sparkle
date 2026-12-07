@@ -8,7 +8,11 @@
 #import "SUHost.h"
 
 #import "SUConstants.h"
+#ifdef GNUSTEP
+#include <sys/statvfs.h> // For statvfs for isRunningOnReadOnlyVolume
+#else
 #include <sys/mount.h> // For statfs for isRunningOnReadOnlyVolume
+#endif
 #import "SULog.h"
 #import "SUSignatures.h"
 
@@ -62,11 +66,20 @@ static void *SUHostObservableContext = &SUHostObservableContext;
             }
         }
         
+#ifdef GNUSTEP
+        // GNUstep's NSUserDefaults has no suites: Sparkle's settings are the
+        // application's, also for another bundle or an SUDefaultsDomain.
+        if (domainIdentifier != nil) {
+            SULog(SULogLevelDefault, @"Using the application's defaults instead of the domain %@", domainIdentifier);
+        }
+        _userDefaults = [NSUserDefaults standardUserDefaults];
+#else
         if (domainIdentifier == nil) {
             _userDefaults = [NSUserDefaults standardUserDefaults];
         } else {
             _userDefaults = [[NSUserDefaults alloc] initWithSuiteName:domainIdentifier];
         }
+#endif
     }
     return self;
 }
@@ -173,6 +186,15 @@ static void *SUHostObservableContext = &SUHostObservableContext;
 
 - (BOOL)isRunningOnReadOnlyVolume
 {
+#ifdef GNUSTEP
+    struct statvfs statvfs_info;
+    if (statvfs(_bundle.bundlePath.fileSystemRepresentation, &statvfs_info) != 0)
+    {
+        return NO;
+    }
+    
+    return (statvfs_info.f_flag & ST_RDONLY) != 0;
+#else
     struct statfs statfs_info;
     if (statfs(_bundle.bundlePath.fileSystemRepresentation, &statfs_info) != 0)
     {
@@ -180,6 +202,7 @@ static void *SUHostObservableContext = &SUHostObservableContext;
     }
     
     return (statfs_info.f_flags & MNT_RDONLY) != 0;
+#endif
 }
 
 - (BOOL)isRunningTranslocated
@@ -272,8 +295,19 @@ static _Nullable id validateObject(id _Nullable object, NSSet<Class> * classes, 
         // the bundle can be replaced externally or even by us.
         // This is the easiest way to read the Info dictionary values *correctly* despite some performance loss.
         // A mutable method to reload the Info dictionary at certain points and have it cached at other points is challenging to do correctly.
+#ifdef GNUSTEP
+        // Where GNUstep looks for it: Info-gnustep.plist first, in Resources or not.
+        NSDictionary *infoDictionary = nil;
+        for (NSString *name in @[@"Resources/Info-gnustep.plist", @"Info-gnustep.plist", @"Resources/Info.plist", @"Contents/Info.plist"]) {
+            infoDictionary = [NSDictionary dictionaryWithContentsOfFile:[_bundle.bundlePath stringByAppendingPathComponent:name]];
+            if (infoDictionary != nil) {
+                break;
+            }
+        }
+#else
         CFDictionaryRef cfInfoDictionary = CFBundleCopyInfoDictionaryInDirectory((CFURLRef)_bundle.bundleURL);
         NSDictionary *infoDictionary = CFBridgingRelease(cfInfoDictionary);
+#endif
         
         object = [infoDictionary objectForKey:key];
     }

@@ -16,11 +16,24 @@
 #import "SUHost.h"
 #import "SUConstants.h"
 #import "SUApplicationInfo.h"
+#ifndef GNUSTEP
 #import "SUTouchBarButtonGroup.h"
+#endif
+
+#ifdef GNUSTEP
+// GNUstep has no animator proxies; the constraint changes at once.
+#define SPU_ANIMATED_CONSTRAINT(constraint) (constraint)
+#else
+#define SPU_ANIMATED_CONSTRAINT(constraint) (constraint).animator
+#endif
 
 static NSString *const SUUpdatePermissionPromptTouchBarIdentifier = @"" SPARKLE_BUNDLE_IDENTIFIER ".SUUpdatePermissionPrompt";
 
+#ifdef GNUSTEP
+@interface SUUpdatePermissionPrompt ()
+#else
 @interface SUUpdatePermissionPrompt () <NSTouchBarDelegate>
+#endif
 
 // These properties are used for bindings
 @property (nonatomic, readonly) NSArray *systemProfileInformationArray;
@@ -141,7 +154,7 @@ static NSString *const SUUpdatePermissionPromptTouchBarIdentifier = @"" SPARKLE_
         [NSAnimationContext runAnimationGroup:^(NSAnimationContext * _Nonnull context) {
             context.duration = TOGGLE_INFO_ANIMATION_DURATION;
             
-            self->_placeholderHeightLayoutConstraint.animator.constant = _moreInfoView.frame.size.height;
+            SPU_ANIMATED_CONSTRAINT(self->_placeholderHeightLayoutConstraint).constant = _moreInfoView.frame.size.height;
         } completionHandler:^{
             self->_placeholderView.hidden = YES;
             self->_moreInfoView.hidden = NO;
@@ -154,7 +167,7 @@ static NSString *const SUUpdatePermissionPromptTouchBarIdentifier = @"" SPARKLE_
         [NSAnimationContext runAnimationGroup:^(NSAnimationContext * _Nonnull context) {
             context.duration = TOGGLE_INFO_ANIMATION_DURATION;
             
-            self->_placeholderHeightLayoutConstraint.animator.constant = 0.0;
+            SPU_ANIMATED_CONSTRAINT(self->_placeholderHeightLayoutConstraint).constant = 0.0;
         } completionHandler:^{
             self->_placeholderView.hidden = YES;
         }];
@@ -178,6 +191,7 @@ static NSString *const SUUpdatePermissionPromptTouchBarIdentifier = @"" SPARKLE_
     [self close];
 }
 
+#ifndef GNUSTEP
 - (NSTouchBar *)makeTouchBar
 {
     NSTouchBar *touchBar = [[NSTouchBar alloc] init];
@@ -196,6 +210,8 @@ static NSString *const SUUpdatePermissionPromptTouchBarIdentifier = @"" SPARKLE_
     }
     return nil;
 }
+
+#endif // GNUSTEP
 
 @end
 

@@ -29,8 +29,10 @@
 #import "SPUUpdaterSettings+Debug.h"
 
 #include <time.h>
+#ifndef GNUSTEP
 #include <mach/mach_time.h>
 #import <IOKit/pwr_mgt/IOPMLib.h>
+#endif
 
 
 #import <AppKit/AppKit.h>
@@ -72,7 +74,9 @@
     
     __weak id <SPUStandardUserDriverDelegate> _delegate;
     
+#ifndef GNUSTEP
     mach_timebase_info_data_t _timebaseInfo;
+#endif
     
     uint64_t _expectedContentLength;
     uint64_t _bytesDownloaded;
@@ -98,6 +102,7 @@
         _oldHostBundleURL = hostBundle.bundleURL;
         _delegate = delegate;
         
+#ifndef GNUSTEP
         kern_return_t timebaseInfoResult = mach_timebase_info(&_timebaseInfo);
         if (timebaseInfoResult != KERN_SUCCESS) {
             SULog(SULogLevelError, @"Error: failed to fill mach_timebase_info() with error %d", timebaseInfoResult);
@@ -105,17 +110,27 @@
             _timebaseInfo.numer = 0;
             _timebaseInfo.denom = 0;
         }
+#endif
     }
     return self;
 }
 
 - (double)currentTime SPU_OBJC_DIRECT
 {
+#ifdef GNUSTEP
+    // In nanoseconds, as mach_absolute_time() scaled by its timebase.
+    struct timespec now;
+    if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) {
+        return 0.0;
+    }
+    return (double)now.tv_sec * 1e9 + (double)now.tv_nsec;
+#else
     if (_timebaseInfo.denom > 0) {
         return (double)(mach_absolute_time() * _timebaseInfo.numer) / (double)_timebaseInfo.denom;
     } else {
         return 0.0;
     }
+#endif
 }
 
 // This private method is used by SPUUpdater for resetting the opportune time to show an update notice in utmost focus
@@ -217,6 +232,11 @@
                 // If the system has been inactive for several minutes, allow the update alert to show up immediately. We assume it's likely the user isn't at their computer in this case.
                 // Note this is not done for background running applications.
                 CFTimeInterval timeSinceLastEvent;
+#ifdef GNUSTEP
+                // There is no system-wide idle time to ask for here.
+                (void)timeSinceLastEvent;
+                systemHasBeenIdle = NO;
+#else
                 if (!appNearUpdaterInitialization && !backgroundApp) {
                     timeSinceLastEvent = CGEventSourceSecondsSinceLastEventType(kCGEventSourceStateHIDSystemState, kCGAnyInputEventType);
                     
@@ -256,6 +276,7 @@
                 } else {
                     systemHasBeenIdle = NO;
                 }
+#endif
             }
             
             if (appNearUpdaterInitialization || systemHasBeenIdle) {
